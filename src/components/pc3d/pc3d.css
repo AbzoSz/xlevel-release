@@ -1,0 +1,222 @@
+/* Hero 3D build: stage, poster, canvas, floating part cards. */
+.hero-build__stage {
+  position: relative;
+  aspect-ratio: 1 / 1.02;
+  width: 100%;
+  isolation: isolate;
+  transition: opacity 200ms ease;
+}
+.hero-build__stage--fading {
+  opacity: 0;
+}
+@media (min-width: 1024px) {
+  .hero-build__stage--open {
+    aspect-ratio: 16 / 8.4;
+    max-height: calc(100svh - var(--nav-h) - 200px);
+    margin-inline: auto;
+  }
+  .hero-build__stage--open .hero-build__canvas {
+    inset: 0;
+  }
+  .hero-build__stage--open .hero-build__floor {
+    left: 0;
+    right: 0;
+  }
+}
+
+/* a perspective floor of fine molten lines, fading out at every edge */
+.hero-build__floor {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -6%;
+  height: 46%;
+  z-index: -2;
+  background-image:
+    linear-gradient(to right, rgb(var(--rgb-heat) / 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--rgb-heat) / 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: radial-gradient(60% 75% at 50% 100%, #000 10%, transparent 72%);
+  pointer-events: none;
+}
+
+/* both themes' colours arrive as variables, so a theme switch needs no re-render; no blur filter (a large blurred layer
+   is costly to repaint), the long falloff of the gradient gives the same softness */
+.hero-build__glow {
+  --glow: var(--glow-dark);
+  position: absolute;
+  inset: 18% 6% 0;
+  z-index: -1;
+  background: radial-gradient(56% 50% at 50% 72%, color-mix(in srgb, var(--glow) 40%, transparent), color-mix(in srgb, var(--glow) 12%, transparent) 45%, transparent 78%);
+  transition: background 600ms ease;
+  pointer-events: none;
+}
+html.light .hero-build__glow {
+  --glow: var(--glow-light);
+}
+
+/* same box as the canvas, so the still and the live render line up exactly */
+.hero-build__poster {
+  position: absolute;
+  inset: -6% -18% -4%;
+  pointer-events: none;
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* the live canvas fades in over the still first; the still leaves only once it is fully covered */
+.hero-build__poster--gone {
+  opacity: 0;
+  transition-duration: 200ms;
+  transition-delay: 900ms;
+}
+
+.hero-build__canvas {
+  position: absolute;
+  inset: -6% -18% -4%;
+  opacity: 0;
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-build__canvas--ready {
+  opacity: 1;
+}
+
+.pc-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+}
+.pc-canvas[data-dragging] {
+  cursor: grabbing;
+}
+.pc-canvas--hover {
+  cursor: pointer;
+}
+.pc-canvas:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+/* floating part cards (exploded view, large screens) */
+.pc-label {
+  position: relative;
+  display: none;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .pc-label {
+    display: block;
+  }
+}
+.pc-label__dot {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 0 3px rgb(var(--rgb-heat) / 0.45), 0 0 16px 4px rgb(var(--rgb-heat) / 0.6);
+}
+.pc-label__line {
+  --dx: 56px;
+  position: absolute;
+  top: -0.5px;
+  left: 6px;
+  width: hypot(var(--dx), var(--dy, 0px));
+  height: 1px;
+  transform-origin: 0 50%;
+  rotate: atan2(var(--dy, 0px), var(--dx));
+  background: linear-gradient(90deg, rgb(var(--rgb-gold) / 0.9), rgb(var(--rgb-gold) / 0.2));
+}
+.pc-label__card {
+  position: absolute;
+  top: calc(-30px + var(--dy, 0px));
+  left: 62px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 260px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-1) 90%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-line) / 0.07), var(--shadow-float);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  pointer-events: auto;
+  animation: pc-label-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.pc-label__card:hover,
+.pc-label__card:focus-visible,
+.pc-label--focus .pc-label__card {
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-heat) / 0.75), var(--shadow-float), 0 0 24px -6px rgb(var(--rgb-heat) / 0.6);
+  transform: translateY(-2px);
+  outline: none;
+}
+.pc-label--left .pc-label__line {
+  left: auto;
+  right: 6px;
+  transform-origin: 100% 50%;
+  rotate: atan2(calc(var(--dy, 0px) * -1), var(--dx));
+  background: linear-gradient(270deg, rgb(var(--rgb-gold) / 0.9), rgb(var(--rgb-gold) / 0.2));
+}
+.pc-label--left .pc-label__card {
+  left: auto;
+  right: 62px;
+}
+.pc-label__img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.pc-label__img--empty {
+  background: radial-gradient(circle at 50% 40%, rgb(var(--rgb-heat) / 0.5), var(--surface-3) 70%);
+}
+.pc-label__role {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.pc-label__name {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pc-label__price {
+  display: block;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.pc-label__go {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--gold);
+}
+@keyframes pc-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-label__card {
+    animation: none;
+  }
+}

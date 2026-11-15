@@ -1,0 +1,1187 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Two themes, set as a class on <html> by next-themes: "dark" (Forge, the default) and "light" (blue and gold).
+   .force-dark keeps a subtree on the dark tokens inside light mode (dark product art, photo cards). */
+@custom-variant dark (&:where(.dark, .dark *, .force-dark, .force-dark *));
+@custom-variant light (&:where(.light, .light *):not(:where(.force-dark, .force-dark *)));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-archivo), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-rajdhani), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-orbitron), var(--font-rajdhani), var(--font-arabic), sans-serif;
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-accent-blue: var(--accent-blue);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-surface: var(--surface-1);
+  --color-muted-fg: var(--soft);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+
+  /* Forge palette as Tailwind colours (bg-molten, text-gold, …) */
+  --color-void: var(--void);
+  --color-ground: var(--ground);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-gunmetal: var(--gunmetal);
+  --color-steel: var(--steel);
+  --color-chrome: var(--chrome);
+  --color-char: var(--char);
+  --color-ember: var(--ember);
+  --color-molten: var(--molten);
+  --color-amber: var(--amber);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-on-molten: var(--on-molten);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-soft: var(--paper-soft);
+  --color-paper-accent: var(--paper-accent);
+  --color-paper: var(--paper);
+  --color-paper-hover: var(--paper-hover);
+  /* theme-aware accents and tints (see the light block below) */
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-hi: var(--accent-gold-hi);
+  --color-on-accent: var(--on-accent);
+  --color-line: rgb(var(--rgb-line));
+  --color-shade: rgb(var(--rgb-shade));
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+
+  --text-small: var(--step-small);
+  --text-body: var(--step-body);
+  --text-lead: var(--step-lead);
+  --text-head: var(--step-head);
+  --text-display: var(--step-display);
+
+  --ease-forge: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-forge-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Dark (Forge): values sampled from public/brand/xlevel-logo.png; roles in design-refs/OUR-DESIGN.md */
+:root,
+.force-dark {
+  --void: #030406;
+  --ground: #07080b;
+  --surface-1: #101218;
+  --surface-2: #171a22;
+  --surface-3: #22252f;
+  --gunmetal: #2c303c;
+  --steel: #5b6270;
+  --chrome: #9aa1af;
+  --char: #2a1406;
+  --ember: #ff5c5c;
+  --molten: #ff8a2a;
+  --amber: #ffa64d;
+  --gold: #ffb054;
+  --gold-light: #ffc266;
+  --ink: #f4f5f7;
+  --soft: #9aa1af;
+  --on-molten: #0a0a0a;
+  /* text on the light "paper" cards (deal, contact) */
+  --paper-ink: #0d0e12;
+  --paper-soft: #5b6270;
+  --paper-accent: #b8540a;
+  --paper: #eef0f4;
+  --paper-hover: #e2e4ea;
+  --heat-gradient: linear-gradient(90deg, #ff8a2a 0%, #ffc266 60%, #fff4e0 100%);
+  --accent-gold: #ffb054;
+  --accent-gold-hi: #ffc266;
+  --on-accent: #0a0a0a;
+  /* the storefront's own roles: brand gradient, its glow, the blue accent light, and status colours */
+  --brand: #ff8a2a;
+  --brand-2: #ffc266;
+  --brand-glow: rgb(255 138 42 / 0.45);
+  --accent-blue: #4b9bff;
+  --success: #35d17c;
+  --danger: #ff5c5c;
+  /* glows and tints as RGB triplets, so rgb(var(--rgb-heat) / 0.2) follows the theme */
+  --rgb-heat: 255 138 42;
+  --rgb-ember: 255 92 92;
+  --rgb-amber: 255 166 77;
+  --rgb-gold: 255 194 102;
+  --rgb-char: 42 20 6;
+  --rgb-line: 255 255 255;
+  --rgb-shade: 0 0 0;
+  /* compare charts: categorical series, validated with the dataviz validator (all pairs) on --surface-1 */
+  --series-1: #da720d;
+  --series-2: #98483c;
+  --series-3: #4b9bcf;
+  --series-4: #3464a0;
+  --chart-grid: rgb(var(--rgb-line) / 0.1);
+  /* bklit radar chart (src/components/charts) reads these */
+  --chart-label: var(--soft);
+  --chart-background: var(--surface-1);
+  --shadow-float: 0 24px 64px -24px rgb(0 0 0 / 0.8);
+  /* the frame behind product photos (ProductImage): a dark surface with an orange glow */
+  --product-backdrop: #0c0d12;
+  --product-glow-1: rgb(255 138 42 / 0.22);
+  --product-glow-2: rgb(75 155 255 / 0.08);
+  /* shadcn roles; declared here so a .force-dark subtree resolves them against its own dark values */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--surface-1);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--ink);
+  --primary: var(--molten);
+  --primary-foreground: var(--on-molten);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--soft);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--ink);
+  --destructive: var(--ember);
+  --border: var(--surface-3);
+  --input: var(--gunmetal);
+  --ring: var(--gold);
+  --chart-1: var(--molten);
+  --chart-2: var(--amber);
+  --chart-3: var(--gold);
+  --chart-4: var(--ember);
+  --chart-5: var(--chrome);
+  /* the non-leading bars in /compare: neutral on purpose, validated against --surface-1 (contrast and CVD vs --molten) */
+  --chart-rest: #8a8580;
+  --radius: 12px;
+  --sidebar: var(--surface-1);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--molten);
+  --sidebar-primary-foreground: var(--on-molten);
+  --sidebar-accent: var(--surface-2);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--surface-3);
+  --sidebar-ring: var(--gold);
+  color-scheme: dark;
+}
+
+:root {
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
+  --step-display: clamp(3rem, 1rem + 7.6vw, 9.25rem);
+
+  --margin: clamp(16px, 4vw, 56px);
+  --section-gap: clamp(96px, 6rem + 4vw, 160px);
+  /* the sticky header's height (sticky offsets and scroll padding read it); the strips above it scroll away */
+  --nav-h: 68px;
+  --strip-h: 0px;
+
+  --dur-press: 120ms;
+  --dur-hover: 200ms;
+  --dur-reveal: 600ms;
+  --dur-layout: 450ms;
+}
+
+/* Light (navy smoke): a deep navy ground under blue (left) and gold (right) smoke; roles in design-refs/OUR-DESIGN.md.
+   Light text throughout. Blue leads actions; gold is for accents, highlights, links on hover and focus rings.
+   Surfaces are navy glass (translucent over the smoke). Contrast is checked against the smoke's brightest allowed
+   pixel (relative luminance 0.09, capped in the shader): --ink 6.5:1, --soft 4.7:1, --gold 4.7:1. */
+:root.light {
+  --void: #e9ecf1;
+  --ground: #f7f8fa;
+  --surface-1: #ffffff;
+  --surface-2: #eef0f4;
+  --surface-3: #e2e4ea;
+  --gunmetal: #c9cdd6;
+  --steel: #8a91a0;
+  --chrome: #5b6270;
+  --char: #ffe8d4;
+  --ember: #e03e3e;
+  --molten: #ff7a1a;
+  --amber: #f0851a;
+  /* gold is the text accent in light mode: darkened until it reads on white (4.6:1) */
+  --gold: #b85a06;
+  --gold-light: #ffb347;
+  --ink: #0d0e12;
+  --soft: #5b6270;
+  --on-molten: #0a0a0a;
+  --paper-ink: #0d0e12;
+  --paper-soft: #5b6270;
+  --paper-accent: #b85a06;
+  --paper: #eef0f4;
+  --paper-hover: #e2e4ea;
+  --heat-gradient: linear-gradient(90deg, #ff7a1a 0%, #ffb347 70%, #ffcf8a 100%);
+  --accent-gold: #b85a06;
+  --accent-gold-hi: #ff7a1a;
+  --on-accent: #0a0a0a;
+  --brand: #ff7a1a;
+  --brand-2: #ffb347;
+  --brand-glow: rgb(255 122 26 / 0.35);
+  --accent-blue: #2f7dff;
+  --success: #1f9d55;
+  --danger: #e03e3e;
+  --rgb-heat: 255 122 26;
+  --rgb-ember: 224 62 62;
+  --rgb-amber: 240 133 26;
+  --rgb-gold: 184 90 6;
+  --rgb-char: 255 232 212;
+  --rgb-line: 13 14 18;
+  --rgb-shade: 30 34 45;
+  --series-1: #d9650a;
+  --series-2: #8a5a2b;
+  --series-3: #2f7dff;
+  --series-4: #1f4f9a;
+  --chart-grid: rgb(13 14 18 / 0.1);
+  --chart-rest: #8a91a0;
+  --chart-label: var(--soft);
+  --chart-background: #ffffff;
+  --shadow-float: 0 24px 64px -28px rgb(30 34 45 / 0.35);
+  --primary: var(--molten);
+  --primary-foreground: var(--on-molten);
+  --ring: var(--molten);
+  --input: #c9cdd6;
+  /* the frame behind product photos (ProductImage) */
+  --product-backdrop: #0c0d12;
+  --product-glow-1: rgb(255 122 26 / 0.22);
+  --product-glow-2: rgb(47 125 255 / 0.08);
+  color-scheme: light;
+}
+/* light-mode smoke (src/components/background/SmokeBackground.tsx). Declared on :root rather than :root.light: only
+   the smoke reads them, once at mount, so a theme switch never has to resolve styles to recolour it */
+:root {
+  --smoke-base: #07142b;
+  --smoke-base-2: #0b1e3f;
+  --smoke-blue: #2f6fd0;
+  --smoke-blue-hi: #5b9be6;
+  --smoke-gold: #b8914a;
+  --smoke-gold-hi: #e0c27a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 24px);
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--step-body);
+    line-height: 1.55;
+    font-stretch: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  /* Arabic body copy reads better with more leading, and any tracking would break the joins between letters */
+  html:lang(ar) body {
+    line-height: 1.75;
+  }
+  html:lang(ar) *,
+  :lang(ar) {
+    letter-spacing: 0 !important;
+  }
+  a,
+  button,
+  [role="tab"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--molten);
+    color: var(--on-molten);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* page titles on the pages without their own header: Orbitron capitals, as the store's section titles */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  /* Arabic: no case to transform, taller letters (dots, descenders) need more room, and letter-spacing would break the
+     joins between letters; IBM Plex Sans Arabic tops out at 700 */
+  :lang(ar) .display {
+    font-family: var(--font-arabic), var(--font-sans);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .figure {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .frame {
+    padding-inline: var(--margin);
+  }
+  /* The chamfer cut from the X's blade tips */
+  .paper :focus-visible {
+    outline-color: var(--on-molten);
+  }
+  .chamfer-lg {
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+  }
+  .chamfer {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+}
+
+
+/* ---------- The forge backdrop: the page's light, fixed behind everything ---------- */
+.forge {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #120c08 0%, transparent 60%),
+    linear-gradient(180deg, #0a0806 0%, #070605 55%, #060505 100%);
+}
+.forge__pool {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+  animation: forge-breathe 16s ease-in-out infinite;
+}
+.forge__pool--hero {
+  top: -18vh;
+  right: -14vw;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(closest-side, rgb(var(--rgb-heat) / 0.2), rgb(var(--rgb-ember) / 0.08) 55%, transparent);
+}
+.forge__pool--ember {
+  top: 72vh;
+  left: -24vw;
+  width: 62vw;
+  height: 62vw;
+  background: radial-gradient(closest-side, rgb(var(--rgb-ember) / 0.14), rgb(var(--rgb-char) / 0.12) 60%, transparent);
+  animation-delay: -6s;
+}
+.forge__pool--gold {
+  top: 105vh;
+  right: -18vw;
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(closest-side, rgb(var(--rgb-gold) / 0.09), transparent 70%);
+  animation-delay: -11s;
+}
+.forge__beams {
+  position: absolute;
+  inset: -40vh -20vw;
+  transform-origin: 70% 30%;
+}
+.forge__beams span {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 180vh;
+  background: linear-gradient(180deg, transparent, rgb(var(--rgb-amber) / 0.35) 45%, rgb(var(--rgb-heat) / 0.12) 70%, transparent);
+  filter: blur(1.5px);
+  transform: rotate(38deg);
+  transform-origin: top;
+  opacity: 0.55;
+  box-shadow: 0 0 24px 6px rgb(var(--rgb-heat) / 0.12);
+}
+.forge__beams span:nth-child(1) {
+  left: 78%;
+}
+.forge__beams span:nth-child(2) {
+  left: 86%;
+  opacity: 0.3;
+}
+.forge__beams span:nth-child(3) {
+  left: 94%;
+  opacity: 0.18;
+}
+.forge__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+}
+/* film grain: breaks up the gradients so they never band */
+.forge__grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@keyframes forge-breathe {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    scale: 1.12;
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge__pool {
+    animation: none;
+  }
+}
+
+/* soft surfaces: panels that sit in the light instead of cutting the page into blocks */
+.surface-glass {
+  background: linear-gradient(180deg, rgb(var(--rgb-line) / 0.035), rgb(var(--rgb-line) / 0.012));
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-line) / 0.06), inset 0 1px 0 rgb(var(--rgb-line) / 0.06);
+}
+
+/* showcase cards: product art shown whole, its black ground dissolving into the card */
+.showcase__glow {
+  position: absolute;
+  z-index: -1;
+  left: -10%;
+  top: -20%;
+  width: 70%;
+  height: 140%;
+  background: radial-gradient(closest-side, rgb(var(--rgb-heat) / 0.18), transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.showcase__glow--flip {
+  left: auto;
+  right: -10%;
+}
+.showcase__art {
+  background: radial-gradient(70% 70% at 50% 50%, #0d0a08, #050403 80%);
+}
+.showcase__art img {
+  mask-image: radial-gradient(72% 72% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* AeroShards layer: above the forge light, below the content; dimmed so text always reads */
+.shards {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.6;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0%, #000 70%, rgb(0 0 0 / 0.55) 100%);
+}
+@media (max-width: 767px) {
+  .shards {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- header ---------- */
+.strip {
+  background: linear-gradient(90deg, rgb(var(--rgb-char) / 0.55), rgb(20 14 10 / 0.7) 35%, rgb(20 14 10 / 0.7) 65%, rgb(var(--rgb-char) / 0.55));
+  box-shadow: inset 0 -1px 0 rgb(var(--rgb-heat) / 0.18);
+  backdrop-filter: blur(12px);
+}
+.ticker {
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.ticker__track {
+  animation: ticker 48s linear infinite;
+}
+.ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translate3d(calc(-50% - 1.25rem), 0, 0);
+  }
+}
+/* Right to left, icons that point along the line of reading flip: arrows, chevrons, undo. Icons that aren't
+   directional (cart, search, phone, the logo) stay as they are. Uses transform, so Tailwind's translate and scale
+   utilities (separate properties) still compose with it. */
+[dir="rtl"] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right, .lucide-arrow-up-left, .lucide-chevron-right, .lucide-chevron-left, .lucide-chevrons-right, .lucide-chevrons-left, .lucide-undo, .lucide-undo-2, .lucide-redo, .lucide-redo-2, .lucide-external-link) {
+  transform: scaleX(-1);
+}
+/* right to left, the row starts at the right edge and runs toward it, so the loop mirrors */
+[dir="rtl"] .ticker__track {
+  animation-name: ticker-rtl;
+}
+@keyframes ticker-rtl {
+  to {
+    transform: translate3d(calc(50% + 1.25rem), 0, 0);
+  }
+}
+.live-dot {
+  box-shadow: 0 0 0 0 rgb(var(--rgb-heat) / 0.7);
+  animation: live-pulse 1.8s ease-out infinite;
+}
+@keyframes live-pulse {
+  70% {
+    box-shadow: 0 0 0 7px rgb(var(--rgb-heat) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--rgb-heat) / 0);
+  }
+}
+.logo-link img {
+  transition: filter 300ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.logo-link:hover img {
+  filter: drop-shadow(0 0 14px rgb(var(--rgb-heat) / 0.65));
+  transform: rotate(-4deg) scale(1.06);
+}
+/* a slow sheen crossing the quote button */
+.quote-btn {
+  position: relative;
+  overflow: hidden;
+}
+.quote-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(var(--rgb-line) / 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: sheen 4.5s ease-in-out infinite;
+}
+@keyframes sheen {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+.scroll-line {
+  background: linear-gradient(90deg, rgb(var(--rgb-ember)), rgb(var(--rgb-heat)) 40%, var(--accent-gold-hi));
+  box-shadow: 0 0 12px 1px rgb(var(--rgb-heat) / 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track,
+  .live-dot,
+  .quote-btn::after {
+    animation: none;
+  }
+  .ticker {
+    mask-image: none;
+  }
+  .ticker__track > [aria-hidden] {
+    display: none;
+  }
+}
+
+/* category flip cards fill their grid cell */
+.cat-flip.flip-card {
+  display: block;
+  width: 100%;
+}
+.cat-flip:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.cat-flip .flip-card__face {
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-line) / 0.06);
+}
+.cat-flip__glow {
+  position: absolute;
+  inset: auto -20% -30% -20%;
+  height: 70%;
+  background: radial-gradient(closest-side, rgb(var(--rgb-heat) / 0.28), transparent 75%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* .force-dark means "a dark surface in the current theme": Forge in dark mode (the shared block above), and in light
+   mode a navy surface lit by the light logo's blue and gold. Used for dark product art, photo cards and the showcase
+   band, so badges and buttons on them never turn orange in light mode. Gold text is fine here (9.3:1 on navy). */
+html.light .force-dark {
+  --void: #030406;
+  --ground: #07080b;
+  --surface-1: #101218;
+  --surface-2: #171a22;
+  --surface-3: #22252f;
+  --gunmetal: #2c303c;
+  --steel: #5b6270;
+  --chrome: #9aa1af;
+  --char: #2a1406;
+  --ember: #ff5c5c;
+  --molten: #ff8a2a;
+  --amber: #ffa64d;
+  --gold: #ffb054;
+  --gold-light: #ffc266;
+  --ink: #f4f5f7;
+  --soft: #9aa1af;
+  --on-molten: #0a0a0a;
+  --heat-gradient: linear-gradient(90deg, #ff8a2a 0%, #ffc266 60%, #fff4e0 100%);
+  --accent-gold: #ffb054;
+  --accent-gold-hi: #ffc266;
+  --on-accent: #0a0a0a;
+  --rgb-heat: 255 138 42;
+  --rgb-ember: 255 92 92;
+  --rgb-amber: 255 166 77;
+  --rgb-gold: 255 194 102;
+  --rgb-char: 42 20 6;
+  --rgb-line: 255 255 255;
+  --rgb-shade: 0 0 0;
+  --chart-grid: rgb(255 255 255 / 0.1);
+  --shadow-float: 0 24px 64px -24px rgb(0 0 0 / 0.8);
+  --product-backdrop: #0c0d12;
+  --product-glow-1: rgb(255 138 42 / 0.22);
+  --product-glow-2: rgb(75 155 255 / 0.08);
+  color-scheme: dark;
+}
+
+/* ---------- theme switch (src/components/theme/ThemeTransition.tsx) ---------- */
+/* the glowing line that leads the logo recolour */
+.logo-wipe-edge {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  height: 4px;
+  translate: 0 -50%;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(1px);
+}
+.logo-wipe-edge--light {
+  background: linear-gradient(90deg, transparent, #66bef5 20%, #fbe98f 50%, #66bef5 80%, transparent);
+  box-shadow: 0 0 22px 6px rgb(102 190 245 / 0.55), 0 0 40px 10px rgb(247 199 92 / 0.35);
+}
+.logo-wipe-edge--dark {
+  background: linear-gradient(90deg, transparent, #f48509 20%, #fdd94d 50%, #f48509 80%, transparent);
+  box-shadow: 0 0 22px 6px rgb(244 133 9 / 0.6), 0 0 40px 10px rgb(231 71 8 / 0.35);
+}
+/* the page sweep: the new theme is revealed top to bottom over a still of the old one */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-wipe] ::view-transition-new(root) {
+  animation: theme-sweep 600ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes theme-sweep {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* the logo overlay stays live above the sweep instead of being frozen in the old snapshot */
+::view-transition-old(theme-logo) {
+  display: none;
+}
+::view-transition-new(theme-logo) {
+  animation: none;
+}
+/* the low tier (src/lib/quality.ts): no looping decoration. The pulse and sheen repaint on the main thread every
+   frame, and the drifting glows keep the compositor busy; on a slow device that is the scrolling budget */
+html[data-tier="low"] :is(.live-dot, .quote-btn, .quote-btn::after, .forge, .forge *, .hero-build__floor, .hero-build__glow, .scroll-line, .hero-pc__embers *, .hotspot__ring) {
+  animation: none !important;
+}
+/* the short crossfade (reduced motion, the low tier): a view transition, so the fade runs on the compositor */
+html[data-theme-fade] ::view-transition-old(root) {
+  animation: theme-fade-out 260ms ease both;
+}
+html[data-theme-fade] ::view-transition-new(root) {
+  animation: theme-fade-in 260ms ease both;
+}
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes theme-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+/* during the animated switch nothing else transitions: every hover colour or fade would restyle on each frame of the
+   wipe (ThemeTransition adds and removes the class) */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* off-screen sections skip style, layout and paint until they come near the viewport, so a theme switch only restyles
+   what is on screen; `auto` remembers each section's real height once it has been rendered */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* ---------- product photos (ProductImage) ---------- */
+/* the backdrop behind every product photo: two soft glows over the surface, all from theme tokens */
+.product-frame {
+  background:
+    radial-gradient(65% 55% at 50% 62%, var(--product-glow-1), transparent 72%),
+    radial-gradient(45% 40% at 72% 28%, var(--product-glow-2), transparent 70%),
+    var(--product-backdrop);
+}
+[dir="rtl"] .product-frame {
+  background:
+    radial-gradient(65% 55% at 50% 62%, var(--product-glow-1), transparent 72%),
+    radial-gradient(45% 40% at 28% 28%, var(--product-glow-2), transparent 70%),
+    var(--product-backdrop);
+}
+
+/* ---------- light theme surfaces ---------- */
+/* before (and under) the smoke canvas: a still wash of the same navy, blue (left) and gold (right) */
+html.light body {
+  background: var(--ground);
+}
+/* the low tier (src/lib/quality.ts) has no smoke canvas: a still of the same smoke, 15 KB, stands in for it */
+/* (a fixed layer, not background-attachment: fixed, so scrolling never repaints it) */
+.smoke__canvas {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.smoke__canvas--shown {
+  opacity: 1;
+}
+/* the smoke stays mounted in dark mode (paused, see SmokeBackground); the shards stay mounted in light mode, and
+   display: none stops their render loop through its IntersectionObserver */
+html:not(.light) .smoke {
+  opacity: 0;
+}
+html.light .shards {
+  display: none;
+}
+/* the shards' simulation is the heaviest thing on a dark page, so they sit out the 1.8s switch and fade back in after
+   it (the logo, dimming and wipe are on top meanwhile) */
+html.theme-switching .shards {
+  display: none;
+}
+html:not(.theme-switching) .shards {
+  transition:
+    opacity 600ms ease,
+    display 600ms allow-discrete;
+}
+@starting-style {
+  html:not(.theme-switching) .shards {
+    opacity: 0;
+  }
+}
+/* the Forge backdrop is dark-only */
+html.light .forge {
+  display: none;
+}
+html.light .logo-link:hover img {
+  filter: drop-shadow(0 0 10px rgb(91 155 230 / 0.55)) drop-shadow(0 0 4px rgb(224 194 122 / 0.5));
+}
+
+/* ================= storefront (the X Level store look) ================= */
+/* in the components layer, so Tailwind utilities on the same element (hidden, px-…) still win */
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  /* Orbitron and Rajdhani have no Arabic: Cairo carries display and heading text on Arabic pages */
+  :lang(ar) .font-display,
+  :lang(ar) .font-heading {
+    font-family: var(--font-arabic), var(--font-sans);
+    letter-spacing: 0;
+  }
+
+  /* pill buttons: the brand gradient with a sheen that sweeps across on hover, and a glassy outline twin */
+  .btn-primary,
+  .btn-ghost {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .btn-primary {
+    overflow: hidden;
+    color: #0a0a0a;
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    box-shadow:
+      0 10px 30px -10px var(--brand-glow),
+      inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s;
+    pointer-events: none;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 38px -12px var(--brand-glow),
+      inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+  }
+  .btn-primary:active,
+  .btn-ghost:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn-ghost {
+    color: var(--ink);
+    border: 1px solid var(--surface-3);
+    background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--brand) 60%, transparent);
+  }
+  .btn-primary:focus-visible,
+  .btn-ghost:focus-visible {
+    outline: 2px solid var(--brand-2);
+    outline-offset: 3px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, var(--brand) 0%, var(--brand-2) 60%, #fff4e0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  html.light .text-gradient {
+    background-image: linear-gradient(90deg, var(--brand) 0%, #f59a2f 60%, var(--brand-2) 100%);
+  }
+
+  /* card: the surface fading a touch into the page, with a hairline border */
+  .card-surface {
+    border: 1px solid var(--surface-3);
+    background: linear-gradient(180deg, var(--surface-1), color-mix(in srgb, var(--surface-1) 85%, var(--ground)));
+  }
+  /* a gradient hairline (brand top-left, blue bottom-right) drawn with a masked pseudo-element */
+  .shine-border,
+  .glow-border {
+    position: relative;
+  }
+  .shine-border::before,
+  .glow-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .shine-border::before {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--brand) 70%, transparent),
+      transparent 35%,
+      transparent 65%,
+      color-mix(in srgb, var(--accent-blue) 60%, transparent)
+    );
+  }
+  .glow-border::before {
+    inset: -1px;
+    background: linear-gradient(135deg, var(--brand), transparent 40%, transparent 60%, var(--brand-2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glow-border:hover::before,
+  .glow-border:focus-within::before {
+    opacity: 1;
+  }
+
+  /* the faint 64px grid behind the hero, page headers and footer */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(var(--rgb-line) / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--rgb-line) / 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  html.light .bg-grid {
+    background-image:
+      linear-gradient(rgb(var(--rgb-line) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--rgb-line) / 0.05) 1px, transparent 1px);
+  }
+
+  /* two light beams crossing the hero: brand on top, blue lower down */
+  .hero-beams {
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 35%, transparent 85%);
+    mask-image: radial-gradient(70% 60% at 50% 30%, #000 35%, transparent 85%);
+  }
+  .hero-beams::before,
+  .hero-beams::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brand), transparent);
+    box-shadow: 0 0 12px 1px var(--brand-glow);
+    animation: hero-beam 7s linear infinite;
+    will-change: transform;
+  }
+  .hero-beams::before {
+    top: 22%;
+  }
+  .hero-beams::after {
+    top: 68%;
+    background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+    animation-duration: 9s;
+    animation-delay: 2.5s;
+  }
+
+  /* an endless strip: the track holds the list twice and slides by half its width */
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-dur, 40s) linear infinite;
+  }
+  .marquee-pause:hover .marquee,
+  .marquee-pause:focus-within .marquee {
+    animation-play-state: paused;
+  }
+  [dir="rtl"] .marquee {
+    animation-name: marquee-rtl;
+  }
+  .marquee-fade {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* a progress bar that fills as it scrolls into view (the build-service card) */
+  .hud-bar {
+    transform-origin: left;
+    animation: hud-fill 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [dir="rtl"] .hud-bar {
+    transform-origin: right;
+  }
+  @supports (animation-timeline: view()) {
+    .hud-bar {
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2.4s ease-in-out infinite;
+  }
+
+  /* the hero's side-margin props: a slow bob, a turning crosshair, a meter that never sits still */
+  .hero-bob {
+    animation: hero-bob 6s ease-in-out infinite;
+  }
+  .hero-spin {
+    animation: hero-spin 18s linear infinite;
+  }
+  .hero-meter {
+    transform-origin: left;
+    animation: hero-meter 2.6s ease-in-out infinite;
+  }
+
+  /* a why-card: a ring of brand light that follows the pointer (--mx/--my, set by the grid) */
+  .spot-card {
+    position: relative;
+    isolation: isolate;
+  }
+  .spot-card::before,
+  .spot-card::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .spot-card::before {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--brand), transparent 70%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .spot-card::after {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 12%, transparent), transparent 65%);
+  }
+  .spot-card:hover::before,
+  .spot-card:hover::after,
+  .spot-card:focus-within::before,
+  .spot-card:focus-within::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee,
+    .hero-beams::before,
+    .hero-beams::after,
+    .pulse-glow,
+    .hero-bob,
+    .hero-spin,
+    .hero-meter {
+      animation: none;
+    }
+    .hud-bar {
+      animation: none;
+      transform: none;
+    }
+    .btn-primary,
+    .btn-ghost,
+    .btn-primary::after {
+      transition: none;
+    }
+    .btn-primary:hover,
+    .btn-ghost:hover {
+      transform: none;
+    }
+  }
+}
+
+@keyframes hero-beam {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(340%);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+@keyframes hud-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hero-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hero-meter {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  35% {
+    transform: scaleX(0.86);
+  }
+  60% {
+    transform: scaleX(0.97);
+  }
+}
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 134px;
+  }
+}

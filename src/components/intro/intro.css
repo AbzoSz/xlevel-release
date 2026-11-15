@@ -1,0 +1,170 @@
+/* LogoIntro: a fixed overlay; never affects page layout. */
+.xl-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+/* No script, or already played this session: no overlay at all. */
+html:not([data-intro="play"]):not([data-intro="reduced"]) .xl-intro {
+  display: none;
+}
+
+.xl-intro__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--void);
+}
+
+.xl-intro__fire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.xl-intro__box {
+  position: relative;
+  width: min(78vw, calc(62svh * 1341 / 1173), 600px);
+  aspect-ratio: 1341 / 1173;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.xl-intro__art {
+  position: absolute;
+}
+
+.xl-intro__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.xl-intro__layer img {
+  object-fit: contain;
+  user-select: none;
+}
+
+.xl-intro__letters {
+  position: absolute;
+  inset: 0;
+  filter: url(#xl-shimmer);
+}
+
+.xl-intro__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.xl-intro__ember,
+.xl-intro__flare,
+.xl-intro__dash {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.xl-intro__skip {
+  position: absolute;
+  inset-inline-end: var(--margin);
+  bottom: calc(var(--margin) + env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--step-small);
+  font-weight: 500;
+  transition: background-color var(--dur-hover) var(--ease-forge);
+}
+.xl-intro__skip:hover {
+  background: var(--surface-3);
+}
+
+/* Reduced motion: the static logo, a short fade, nothing drawn. */
+html[data-intro="reduced"] .xl-intro__fx {
+  display: none;
+}
+html[data-intro="reduced"] .xl-intro__full {
+  animation: xl-intro-fade 400ms ease-out forwards;
+}
+@keyframes xl-intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* While the intro owns the logo, the navbar's copy waits for the handoff. */
+html[data-intro="play"] [data-logo-target],
+html[data-intro="reduced"] [data-logo-target] {
+  opacity: 0;
+}
+
+/* ---------- theme colours: molten in dark mode, electric blue and gold in light mode ---------- */
+.xl-intro {
+  --xl-heat-1: #fdd94d;
+  --xl-heat-2: #f9a60e;
+  --xl-heat-3: #f48509;
+  --xl-heat-4: #e74708;
+  --xl-core: #fff6d6;
+  --xl-ring: #4a4644;
+  --xl-dash: #f48509;
+  /* particle ramps (young → dying), read by fire.ts */
+  --xl-spark-young: 255 235 150;
+  --xl-spark-old: 255 65 0;
+  --xl-ember-young: 255 235 150;
+  --xl-ember-old: 255 65 0;
+}
+html.light .xl-intro {
+  --xl-heat-1: #fbe98f;
+  --xl-heat-2: #66bef5;
+  --xl-heat-3: #2f6ef0;
+  --xl-heat-4: #1f66af;
+  --xl-core: #eaf6ff;
+  --xl-ring: #0a3b72;
+  --xl-dash: #f7c75c;
+  --xl-spark-young: 255 246 214;
+  --xl-spark-old: 204 146 54;
+  --xl-ember-young: 220 240 255;
+  --xl-ember-old: 31 102 175;
+}
+html.light .xl-intro__bg {
+  background: radial-gradient(70% 70% at 50% 45%, #021023, #031b3a 70%, #0a2a52);
+}
+
+/* Light mode draws the whole blue-and-gold logo (a different render from the dark cut, so no piece-by-piece reveal).
+   Its file has a real alpha channel, so it sits straight on the navy stage and lands on the navbar logo as is. */
+.xl-intro__light {
+  position: absolute;
+  inset: 0;
+  display: none;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  will-change: clip-path;
+}
+html.light .xl-intro__light {
+  display: block;
+}
+html.light .xl-intro__art {
+  display: none;
+}
+.xl-intro__light img {
+  object-fit: contain;
+  user-select: none;
+}
+html.light[data-intro="reduced"] .xl-intro__light {
+  clip-path: none;
+  animation: xl-intro-fade 400ms ease-out forwards;
+}

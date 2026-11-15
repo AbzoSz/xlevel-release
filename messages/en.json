@@ -1,0 +1,1487 @@
+{
+  "meta": {
+    "title": "X Level | Gaming PCs, laptops and PC components in Egypt",
+    "template": "%s | X Level",
+    "description": "Premium gaming PCs, laptops, and PC components handpicked for performance. Explore the latest GPUs, processors, and full builds — engineered to push you to X Level."
+  },
+  "common": {
+    "brand": "X Level",
+    "home": "Home",
+    "viewAll": "View all",
+    "viewProduct": "View Product",
+    "askForQuote": "Ask for a quote",
+    "askUs": "Ask us",
+    "getQuote": "Get a Quote",
+    "unbranded": "Unbranded",
+    "inStock": "In stock",
+    "lowStock": "Low stock, order soon",
+    "new": "New",
+    "bestSeller": "Best seller",
+    "was": "Was",
+    "save": "Save {percent}%",
+    "offer": "Offer −{percent}%",
+    "products": "{count, plural, one {# product} other {# products}}",
+    "inStockCount": "{count} in stock",
+    "close": "Close",
+    "breadcrumb": "Breadcrumb",
+    "skipToContent": "Skip to content",
+    "opensInNewTab": "(opens in a new tab)",
+    "outOfStock": "Out of stock"
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "lang": {
+    "label": "Language",
+    "switchTo": "عربي",
+    "switchToLabel": "التبديل إلى العربية",
+    "current": "English"
+  },
+  "nav": {
+    "main": "Main",
+    "computers": "PCs & Laptops",
+    "components": "PC Components",
+    "setup": "Setup",
+    "compare": "Compare",
+    "build": "Build Your PC",
+    "shopAll": "Shop all {name}",
+    "allIn": "All {name}",
+    "productsCount": "{count, plural, one {# product} other {# products}}",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "search": "Search",
+    "searchPlaceholder": "Search GPUs, CPUs, mice…",
+    "searchLabel": "Search products",
+    "cart": "Cart",
+    "cartWithCount": "Cart, {count, plural, =0 {empty} one {# item} other {# items}}",
+    "logoHome": "X Level home",
+    "departments": "Departments",
+    "live": "Live",
+    "storeLocation": "Store location",
+    "announcements": "Store news",
+    "announce1": "Save {percent}% on the {name}, now {price}",
+    "announce2": "{count} products in stock, 100% genuine",
+    "announce3": "2-year warranty with local support",
+    "announce4": "Fast, safe delivery across Egypt",
+    "social": "Social",
+    "shopAllCount": "Shop all {count} products",
+    "builtToOrder": "Built to order, ask us"
+  },
+  "categories": {
+    "gaming-pcs": {
+      "name": "Gaming PCs",
+      "tagline": "Pre-built rigs tuned to win",
+      "alt": "X Level gaming PC lit in molten orange"
+    },
+    "laptops": {
+      "name": "Laptops",
+      "tagline": "Power that travels with you",
+      "alt": "Lenovo ThinkPad X1 Carbon"
+    },
+    "business-pcs": {
+      "name": "Business PCs",
+      "tagline": "Reliable performance for work",
+      "alt": "X Level PC with its lighting dimmed"
+    },
+    "pc-components": {
+      "name": "PC Components",
+      "tagline": "Everything to build your rig",
+      "alt": "MSI MAG CoreFrozr AA13 CPU cooler"
+    },
+    "graphics-cards": {
+      "name": "Graphics Cards",
+      "tagline": "Frame rates that feel unfair",
+      "alt": "ASUS Dual GeForce RTX 5050 graphics card"
+    },
+    "processors": {
+      "name": "Processors",
+      "tagline": "The brain of every build",
+      "alt": "AMD Ryzen 5 5600X processor"
+    },
+    "motherboards": {
+      "name": "Motherboards",
+      "tagline": "The foundation of your build",
+      "alt": "ASUS B850M MAX Gaming WiFi motherboard"
+    },
+    "ram": {
+      "name": "RAM",
+      "tagline": "Multitask without limits",
+      "alt": "Kingston Fury Beast RGB DDR5 memory"
+    },
+    "storage": {
+      "name": "Storage",
+      "tagline": "Fast, spacious, reliable",
+      "alt": "Crucial P510 1TB NVMe SSD"
+    },
+    "power-supplies": {
+      "name": "Power Supplies",
+      "tagline": "Clean, steady power for every part",
+      "alt": "X Level gaming PC with an 850W Gold power supply"
+    },
+    "cases": {
+      "name": "Cases",
+      "tagline": "The shell that shows off the build",
+      "alt": "X Level tempered glass PC case"
+    },
+    "cooling": {
+      "name": "Cooling",
+      "tagline": "CPU coolers, case fans and thermal paste",
+      "alt": "MSI MAG CoreFrozr AA13 CPU air cooler"
+    },
+    "peripherals": {
+      "name": "Peripherals",
+      "tagline": "Feel every input",
+      "alt": "Attack Shark X11 tri-mode gaming mouse"
+    },
+    "monitors": {
+      "name": "Monitors",
+      "tagline": "See every frame clearly",
+      "alt": "Lenovo Legion gaming monitor"
+    },
+    "accessories": {
+      "name": "Accessories",
+      "tagline": "Finish the setup right",
+      "alt": "MeeTion BK100 headset stand with RGB bars"
+    },
+    "mobile-phones": {
+      "name": "Mobile Phones",
+      "tagline": "Find your next smartphone",
+      "alt": "Phone and stand"
+    }
+  },
+  "subcategories": {
+    "entry-level": "Entry Level",
+    "mid-range": "Mid Range",
+    "high-end": "High End",
+    "streaming-pcs": "Streaming PCs",
+    "custom-builds": "Custom Builds",
+    "gaming-laptops": "Gaming Laptops",
+    "business-laptops": "Business Laptops",
+    "ultrabooks": "Ultrabooks",
+    "workstation-laptops": "Workstation Laptops",
+    "nvidia-rtx": "NVIDIA GeForce RTX",
+    "amd-radeon": "AMD Radeon",
+    "workstation-gpus": "Workstation GPUs",
+    "intel-core": "Intel Core",
+    "amd-ryzen": "AMD Ryzen",
+    "workstation-cpus": "Workstation CPUs",
+    "intel-chipset": "Intel Chipset",
+    "amd-chipset": "AMD Chipset",
+    "mini-itx": "Mini-ITX",
+    "ddr5": "DDR5",
+    "ddr4": "DDR4",
+    "rgb-kits": "RGB Kits",
+    "nvme-ssd": "NVMe SSD",
+    "sata-ssd": "SATA SSD",
+    "hdd": "HDD",
+    "external-storage": "External Storage",
+    "laptop-spare-parts": "Laptop Spare Parts",
+    "chargers-batteries-power": "Chargers, Batteries & Power",
+    "cables-adapters": "Cables & Adapters",
+    "networking-wifi": "Networking & Wi-Fi",
+    "usb-docks": "USB & Docks",
+    "laptop-bags-sleeves": "Laptop Bags & Sleeves",
+    "stands-cooling-pads": "Stands & Cooling Pads",
+    "mobile-accessories": "Mobile Accessories",
+    "console-controllers": "Consoles & Controllers",
+    "cleaning-tools": "Cleaning & Tools",
+    "lighting-desk": "Lighting & Desk Setup"
+  },
+  "specLabels": {
+    "Connection": "Connection",
+    "Form Factor": "Form Factor",
+    "Capacity": "Capacity",
+    "Type": "Type",
+    "Socket": "Socket",
+    "Lighting": "Lighting",
+    "Interface": "Interface",
+    "Memory": "Memory",
+    "Chipset": "Chipset",
+    "Speed": "Speed",
+    "Cores / Threads": "Cores / Threads",
+    "Read Speed": "Read Speed",
+    "Color": "Color",
+    "Boost Clock": "Boost Clock",
+    "Resolution": "Resolution",
+    "Wireless": "Wireless",
+    "Panel": "Panel",
+    "Microphone": "Microphone",
+    "GPU": "GPU",
+    "Cooling": "Cooling",
+    "Includes": "Includes",
+    "Refresh Rate": "Refresh Rate",
+    "Layout": "Layout",
+    "DPI": "DPI",
+    "Heatsink": "Heatsink",
+    "Weight": "Weight",
+    "Design": "Design",
+    "Connectivity": "Connectivity",
+    "Integrated Graphics": "Integrated Graphics",
+    "Latency": "Latency",
+    "Write Speed": "Write Speed",
+    "Size": "Size",
+    "Battery": "Battery",
+    "Compatibility": "Compatibility",
+    "Max Turbo": "Max Turbo",
+    "Sound": "Sound",
+    "Power": "Power",
+    "Model": "Model",
+    "Use": "Use",
+    "Channels": "Channels",
+    "Fits": "Fits",
+    "Ports": "Ports",
+    "TDP": "TDP",
+    "L3 Cache": "L3 Cache",
+    "Unlocked": "Unlocked",
+    "Protection": "Protection",
+    "Connectors": "Connectors",
+    "Body": "Body",
+    "Class": "Class",
+    "Thickness": "Thickness",
+    "Quantity": "Quantity",
+    "Feature": "Feature",
+    "Bearing": "Bearing",
+    "Build": "Build",
+    "Display": "Display",
+    "Clicks": "Clicks",
+    "Night Vision": "Night Vision",
+    "Buttons": "Buttons",
+    "Voltage": "Voltage",
+    "Sticks": "Sticks",
+    "Input": "Input",
+    "Adjustable": "Adjustable",
+    "Material": "Material",
+    "Finish": "Finish",
+    "Padding": "Padding",
+    "Print Method": "Print Method",
+    "Hardness": "Hardness",
+    "Host": "Host",
+    "HDMI Output": "HDMI Output",
+    "Output Power": "Output Power",
+    "Battery Life": "Battery Life",
+    "Controls": "Controls",
+    "Rotation": "Rotation",
+    "Brand": "Brand",
+    "Cores": "Cores",
+    "Boost": "Boost",
+    "Cache": "Cache",
+    "Network": "Network",
+    "Curvature": "Curvature"
+  },
+  "specValues": {
+    "pairs": []
+  },
+  "header": {
+    "skip": "Skip to content",
+    "live": "Live",
+    "storeLocation": "Store location",
+    "tickerDeal": "Limited-time: save {percent}% on the {name}, now {price}",
+    "tickerStock": "{count} products in stock, 100% genuine",
+    "tickerWarranty": "2-year warranty with local support",
+    "tickerDelivery": "Fast, safe delivery across Egypt",
+    "tickerTested": "Every custom PC stress-tested before it ships",
+    "tickerWhatsapp": "24/7 on WhatsApp <ltr>{phone}</ltr>",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Search GPUs, CPUs, mice…",
+    "getQuote": "Get a Quote",
+    "cartEmpty": "Cart, empty",
+    "cartCount": "Cart, {count, plural, one {# item} other {# items}}",
+    "menu": "Menu",
+    "sheetTitle": "Shop X Level",
+    "sheetDescription": "{count} products, one store in Egypt.",
+    "departments": "Departments",
+    "allIn": "All {name}",
+    "askUs": "Ask us",
+    "compareProducts": "Compare products",
+    "buildPc": "Build your PC",
+    "yourCart": "Your cart",
+    "about": "About X Level",
+    "darkTheme": "Dark theme",
+    "lightTheme": "Light theme",
+    "language": "Language",
+    "quoteWhatsapp": "Get a Quote on WhatsApp",
+    "call": "Call <ltr>{phone}</ltr>"
+  },
+  "intro": {
+    "skip": "Skip Intro"
+  },
+  "hero": {
+    "title": "Build your<br></br>ultimate rig",
+    "lead": "Premium gaming PCs, laptops, and PC components handpicked for performance. Explore the latest GPUs, processors, and full builds — engineered to push you to X Level.",
+    "shopPcs": "Shop Gaming PCs",
+    "browse": "Browse Components",
+    "build": "Build Your PC",
+    "stats": {
+      "products": "Products in stock",
+      "categories": "Categories",
+      "genuine": "Genuine products"
+    },
+    "trust": {
+      "warranty": "2-Year Warranty",
+      "delivery": "Fast Delivery",
+      "support": "24/7 Support"
+    }
+  },
+  "heroBuild": {
+    "dragHint": "Drag to turn it · click any part",
+    "tapHint": "Tap a part to open its page",
+    "explore": "Explore the Build",
+    "close": "Close View",
+    "lighting": "Lighting colour",
+    "glow": {
+      "molten": "Molten",
+      "ember": "Ember",
+      "gold": "Gold",
+      "ice": "Ice",
+      "cobalt": "Cobalt",
+      "royal": "Royal"
+    },
+    "listedTotal": "Listed parts in this build",
+    "quote": "Get a Quote for This Build",
+    "quoteMessage": "Hi X Level, I'd like a quote for this build:\n{lines}\nListed parts total: {total} (power supply to be quoted)",
+    "canvasLabel": "3D model of an X Level gaming PC. Drag, or use the left and right arrow keys, to turn it.",
+    "posterAlt": "X Level gaming PC: tempered glass case with three front fans, an X Level liquid cooler, RGB memory and an X Level graphics card",
+    "parts": {
+      "gpu": "Graphics card",
+      "cpu": "CPU & cooling",
+      "cooler": "CPU cooler",
+      "ram": "Memory",
+      "board": "Motherboard",
+      "storage": "Storage",
+      "psu": "Power supply",
+      "fans": "ARGB fans",
+      "case": "Case",
+      "glass": "Tempered glass",
+      "radiator": "Radiator"
+    },
+    "psuFallback": "850W Gold power supply",
+    "askPsu": "Ask About Power Supplies",
+    "hotspotLabel": "{part}: {name}",
+    "view3d": "View in 3D"
+  },
+  "brands": {
+    "title": "Trusted brands we stock"
+  },
+  "catSection": {
+    "title": "Find exactly<br></br>what you need",
+    "lead": "Organized categories designed to get you to the right product in the fewest clicks.",
+    "flipHint": "Flip a card to see what’s inside.",
+    "flipLabel": "{name}: flip to see products",
+    "empty": "Nothing listed here yet. Ask us on WhatsApp and we’ll quote you.",
+    "shop": "Shop {name}"
+  },
+  "spotlight": {
+    "dealTag": "Limited-time offer",
+    "dealTitle": "Save {percent}% on the {name}",
+    "dealBody": "Immersive curved gaming monitor with fast refresh rate.",
+    "dealCta": "Grab This Deal",
+    "spotTag": "Spotlight",
+    "spotCta": "View Product"
+  },
+  "inside": {
+    "title": "Every part, up close",
+    "lead": "The hardware that powers every X Level build, with the specs that matter and the price you pay."
+  },
+  "shopTabs": {
+    "label": "Product lists",
+    "viewAll": "View all {name}",
+    "tabs": {
+      "featured": {
+        "label": "Featured",
+        "heading": "Featured products",
+        "body": "Our top picks this season, chosen for exceptional value and performance."
+      },
+      "best": {
+        "label": "Best sellers",
+        "heading": "Best sellers",
+        "body": "The products our customers keep coming back for."
+      },
+      "latest": {
+        "label": "Just landed",
+        "heading": "Latest products",
+        "body": "Fresh arrivals across every category."
+      },
+      "components": {
+        "label": "PC components",
+        "heading": "PC components",
+        "body": "Graphics cards, processors, motherboards and everything in between."
+      }
+    }
+  },
+  "gamingPcs": {
+    "title": "Engineered for<br></br>Victory Royale",
+    "altDark": "Close-up of an X Level rig: front intake fans and the X Level graphics card glowing in molten orange",
+    "altLight": "Close-up of an X Level rig: front intake fans and the X Level graphics card glowing in cobalt blue",
+    "figureKicker": "X Level benchmark, typical",
+    "figureBody": "The frame rate a typical X Level gaming PC holds in 1080p esports titles.",
+    "fps": "FPS",
+    "rows": {
+      "1440": "1440p ultra",
+      "4k": "4K max + RT"
+    },
+    "specs": {
+      "cores": "Cores",
+      "temp": "Load temp",
+      "psu": "Gold PSU"
+    },
+    "body": "From entry-level 1080p rigs to no-compromise 4K powerhouses, every X Level gaming PC is stress-tested and optimized before it reaches your desk.",
+    "cta": "Explore Gaming PCs"
+  },
+  "why": {
+    "title": "Built on trust<br></br>and performance",
+    "figure": "A padlock that opens as you near it: every X Level product ships with an official manufacturer warranty",
+    "cta": "Ask Our Team on WhatsApp",
+    "items": {
+      "warranty": {
+        "title": "Genuine Warranty",
+        "body": "Every product ships with an official manufacturer warranty and local support."
+      },
+      "delivery": {
+        "title": "Fast, Safe Delivery",
+        "body": "Nationwide delivery with careful packaging built for sensitive components."
+      },
+      "build": {
+        "title": "Expert Build Service",
+        "body": "Our technicians assemble, test, and stress-test every custom PC before delivery."
+      },
+      "pricing": {
+        "title": "Competitive Pricing",
+        "body": "Transparent pricing on GPUs, CPUs, and full builds — no hidden markups."
+      },
+      "support": {
+        "title": "24/7 Support",
+        "body": "Reach our team anytime via WhatsApp or phone for guidance and after-sales care."
+      },
+      "trust": {
+        "title": "Trusted Since Day One",
+        "body": "Thousands of builds delivered to gamers, creators, and businesses across Egypt."
+      }
+    }
+  },
+  "contact": {
+    "title": "Visit or contact X Level",
+    "lead": "We’re one message away — reach out for product advice, custom builds, or store directions.",
+    "figure": "A network hub with every line leading to it: WhatsApp, phone and social channels all reach the X Level team",
+    "whatsapp": "WhatsApp",
+    "call": "Call us",
+    "visit": "Visit Our Store",
+    "mapsNote": "Opens our exact location on Google Maps for directions."
+  },
+  "tile": {
+    "lowStock": "Low stock",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock"
+  },
+  "footer": {
+    "title": "Your way to X Level",
+    "lead": "Your destination for gaming PCs, laptops, and premium PC components in Egypt.",
+    "columns": {
+      "shop": "Shop",
+      "more": "More categories"
+    },
+    "contact": "Contact us",
+    "maps": "View store on Google Maps",
+    "rights": "© 2026 X Level Stores. All rights reserved.",
+    "about": "About us",
+    "compare": "Compare",
+    "build": "Build Your PC",
+    "social": "Social media",
+    "reduceEffects": "Reduce effects",
+    "reduceEffectsHint": "Turns off the 3D model, smoke and particles for a lighter, faster site."
+  },
+  "whatsapp": {
+    "region": "WhatsApp chat",
+    "label": "Chat with X Level on WhatsApp, {phone}"
+  },
+  "shop": {
+    "addToCart": "Add to Cart",
+    "addedToCart": "Added to cart",
+    "addNamed": "Add {name} to cart",
+    "addedNamed": "{name} added to cart",
+    "compare": "Compare",
+    "comparing": "Comparing",
+    "addToCompare": "Add to Compare",
+    "inCompare": "In Compare",
+    "cmpNew": "Started a new comparison of {cat}. Your {was} comparison was cleared.",
+    "cmpFull": "You can compare up to {max} {cat} at once. Remove one first.",
+    "cmpAdded": "Added to compare.",
+    "cmpRemoved": "Removed from compare.",
+    "anotherCategory": "other",
+    "quantity": "Quantity",
+    "quantityOf": "Quantity of {name}",
+    "quantityValue": "Quantity {qty}",
+    "fewer": "One fewer",
+    "oneMore": "One more",
+    "orderWhatsapp": "Order on WhatsApp",
+    "orderMessage": "Hi X Level, I'd like to order {qty} × {name} ({price} each).",
+    "useInBuild": "Use in a Build",
+    "photoOf": "{name}, photo {n} of {total}",
+    "photos": "Photos",
+    "showPhoto": "Show photo {n}",
+    "brand": "Brand",
+    "clearBrands": "Clear Brands",
+    "sortBy": "Sort by",
+    "sort": {
+      "featured": "Featured",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "name": "Name: A to Z"
+    },
+    "showMore": "Show More",
+    "shownOf": "{shown} of {total}",
+    "inStockLine": "{count} in stock.",
+    "nothingListed": "Nothing listed yet.",
+    "subTagline": "{category}: {tagline}.",
+    "compareSideBySide": "Compare {cats} side by side",
+    "sections": "{name} sections",
+    "all": "All",
+    "buildToOrderTitle": "{name} are built to order",
+    "noneListedTitle": "No {name} listed right now",
+    "buildToOrderBody": "Tell us your budget and the games or work you have in mind. Our technicians spec the parts, assemble the PC and stress-test it before it ships.",
+    "noneListedBody": "Stock changes every week, and not everything we can get makes it onto the site. Message us and we'll tell you what's available and the price today.",
+    "askMessage": "Hi X Level, I'm looking for {name}. What can you offer?",
+    "buildQuote": "Get a Build Quote",
+    "askWhatsapp": "Ask on WhatsApp",
+    "browseComponents": "Browse PC Components",
+    "emptyCabinet": "An empty cabinet: no {name} listed yet",
+    "promises": {
+      "warranty": "Official warranty",
+      "delivery": "Nationwide delivery",
+      "returns": "14-day returns"
+    },
+    "specs": "Specifications",
+    "specsNote": "Specifications as listed by X Level. Check fit and power needs with us before you order.",
+    "description": "Description",
+    "moreOf": "More {name}",
+    "metaDescription": "{name} by {brand}, {price} at X Level, Egypt. {specs}.",
+    "categoryMeta": "{tagline}. {count} products at X Level, Egypt.",
+    "subMeta": "{sub} at X Level: {count} in stock."
+  },
+  "cart": {
+    "title": "Your cart",
+    "crumb": "Cart",
+    "undo": "Undo",
+    "emptyTitle": "Your cart is empty",
+    "emptyBody": "Add parts as you browse; they stay here on this device until you’re ready to order.",
+    "shopComponents": "Shop PC Components",
+    "continue": "Continue Shopping",
+    "emptyFigure": "An empty shopping basket",
+    "orderMessage": "Hi X Level, I'd like to order:\n{lines}\nSubtotal: {subtotal}",
+    "orderLine": "• {qty} × {name} ({price})",
+    "items": "Items in your cart",
+    "each": "{price} each",
+    "removed": "Removed {name}.",
+    "remove": "Remove {name}",
+    "summary": "Order Summary",
+    "itemsCount": "Items",
+    "delivery": "Delivery",
+    "deliveryValue": "Confirmed with your order",
+    "subtotal": "Subtotal",
+    "sendWhatsapp": "Send Order on WhatsApp",
+    "checkoutSoon": "Checkout: Coming Soon",
+    "checkoutNote": "Online payment isn’t available yet. Send your cart on WhatsApp and our team confirms stock, delivery and payment with you.",
+    "emptied": "Your cart was emptied.",
+    "emptyCart": "Empty Cart",
+    "checkout": "Checkout",
+    "checkoutNote2": "Cash on delivery. Sign in at checkout; your cart comes with you.",
+    "keepCart": "Sign in to keep this cart on all your devices"
+  },
+  "search": {
+    "title": "Search",
+    "resultsFor": "Results for “{q}”",
+    "label": "Search products",
+    "placeholder": "Try “RTX 5060”, “DDR5” or “wireless mouse”…",
+    "submit": "Search",
+    "noMatch": "Nothing matches “{q}”",
+    "prompt": "What are you looking for?",
+    "noMatchBody": "Check the spelling, try fewer words, or start from a department:",
+    "promptBody": "Search by name, brand or spec, or start from a department:",
+    "figure": "A magnifying glass over an empty tray",
+    "metaDescription": "Search every product at X Level."
+  },
+  "tray": {
+    "cleared": "Compare cleared.",
+    "undo": "Undo",
+    "region": "Compare tray",
+    "picked": "{count} of {max} {cats} picked",
+    "remove": "Remove {name} from compare",
+    "clear": "Clear",
+    "go": "Compare"
+  },
+  "notFound": {
+    "title": "This part<br></br>isn’t in stock",
+    "body": "The page you were after has moved or never existed. Everything we sell is a click away from here.",
+    "home": "Back to Home",
+    "search": "Search Products",
+    "departments": "Departments",
+    "figure": "A magnifying glass searching an empty tray",
+    "metaTitle": "Page not found"
+  },
+  "about": {
+    "metaTitle": "About us",
+    "metaDescription": "X Level Stores is Egypt's home for premium gaming PCs, laptops, and components: handpicked hardware, honest advice, and builds tuned to push you to X Level.",
+    "crumb": "About us",
+    "title": "Built by gamers,<br></br>for gamers",
+    "lead": "X Level Stores is Egypt’s home for premium gaming PCs, laptops, and components — handpicked hardware, honest advice, and builds tuned to push you to X Level.",
+    "figures": {
+      "customers": "Happy customers",
+      "builds": "Custom builds delivered",
+      "categories": "Product categories",
+      "support": "Support"
+    },
+    "pillars": {
+      "mission": {
+        "title": "Our mission",
+        "body": "To make high-performance gaming hardware accessible, with honest pricing and real expert support at every step."
+      },
+      "vision": {
+        "title": "Our vision",
+        "body": "To be the most trusted name in gaming hardware across Egypt and the region — where every gamer finds their X Level."
+      },
+      "team": {
+        "title": "Our team",
+        "body": "A crew of PC builders, gamers, and support specialists who test everything we sell before it reaches you."
+      }
+    }
+  },
+  "compare": {
+    "metaTitle": "Compare",
+    "metaDescription": "Compare graphics cards, processors and more side by side: manufacturer specs and independent benchmark results, with sources.",
+    "crumb": "Compare",
+    "title": "Compare<br></br>side by side",
+    "cats": {
+      "gpu": {
+        "label": "Graphics cards",
+        "plural": "graphics cards",
+        "one": "graphics card"
+      },
+      "cpu": {
+        "label": "Processors",
+        "plural": "processors",
+        "one": "processor"
+      },
+      "motherboard": {
+        "label": "Motherboards",
+        "plural": "motherboards",
+        "one": "motherboard"
+      },
+      "ram": {
+        "label": "RAM",
+        "plural": "RAM kits",
+        "one": "RAM kit"
+      },
+      "storage": {
+        "label": "Storage",
+        "plural": "drives",
+        "one": "drive"
+      },
+      "monitor": {
+        "label": "Monitors",
+        "plural": "monitors",
+        "one": "monitor"
+      }
+    },
+    "step1": "1. Choose a category",
+    "step2": "2. Pick 2 to {max} {cats}",
+    "remove": "Remove {name}",
+    "addFirst": "Add a {one}",
+    "addAnother": "Add another {one}",
+    "searchIn": "Search {cats}…",
+    "noMatch": "No match in {cats}.",
+    "alreadyPicked": "Already picked",
+    "emptyNoCat": "Pick a category to start",
+    "emptyOne": "Add one more to compare",
+    "emptyTwo": "Pick two products to compare",
+    "emptyBody": "You’ll get the manufacturer specs side by side with the better value marked in each row, independent benchmark results where they exist, and a short summary of which one wins at what. Every figure links to where it came from.",
+    "emptyTip": "Tip: use “Add to compare” on any product, and the tray at the bottom of the screen brings you back here.",
+    "emptyFigure": "An empty chart waiting for products to compare",
+    "inShort": "In Short",
+    "performance": "Performance",
+    "perfNote": "Independent results from Tom’s Hardware’s 2026 test suite. They test each chip at reference settings, so factory-overclocked cards may run slightly faster. Longer is better.",
+    "groupPerRes": "{group}, average fps per resolution",
+    "atAGlance": "At a Glance",
+    "sources": "Sources",
+    "sourcesMaker": "Specs come from the manufacturers' own pages (the board maker's where available, otherwise the chip maker's reference). Prices are X Level's.",
+    "sourcesStore": "Specs and prices are as listed by X Level. Independent benchmarks don't cover this category.",
+    "sourcesNotVerified": "Anything we couldn’t verify is marked “Data not available” rather than estimated.",
+    "accessed": "Accessed {date}",
+    "specs": "Specifications",
+    "best": "Best",
+    "bestNote": "marks the better value in each row; the others show how far behind they are.",
+    "tableRegion": "Specification table, scrolls sideways",
+    "specColumn": "Specification",
+    "na": "Data not available",
+    "naList": "Data not available: {names}",
+    "fps": "{v} fps",
+    "pct": "{v}%",
+    "publishedAs": "published as {v}",
+    "score": "Score",
+    "rows": {
+      "price": "Price at X Level",
+      "shaders": "Shader cores",
+      "boost": "Boost clock",
+      "vram": "Video memory",
+      "memtype": "Memory type",
+      "bus": "Memory bus",
+      "power": "Board power",
+      "psu": "Recommended PSU",
+      "pcie": "PCIe",
+      "cores": "Cores",
+      "threads": "Threads",
+      "base": "Base clock",
+      "maxboost": "Max boost",
+      "cache": "L3 / smart cache",
+      "tdp": "Rated power",
+      "maxpower": "Max turbo power",
+      "socket": "Socket",
+      "igpu": "Integrated graphics",
+      "memory": "Memory support"
+    },
+    "metrics": {
+      "index": {
+        "label": "Relative performance",
+        "hint": "% of an RTX 5090, 1440p Ultra, rasterization"
+      },
+      "raster-1080": {
+        "label": "1080p Ultra",
+        "hint": "Average fps"
+      },
+      "raster-1440": {
+        "label": "1440p Ultra",
+        "hint": "Average fps"
+      },
+      "raster-4k": {
+        "label": "4K Ultra",
+        "hint": "Average fps"
+      },
+      "rt-1080": {
+        "label": "1080p Ultra",
+        "hint": "Average fps"
+      },
+      "rt-1440": {
+        "label": "1440p Ultra",
+        "hint": "Average fps"
+      },
+      "rt-4k": {
+        "label": "4K Ultra",
+        "hint": "Average fps"
+      },
+      "gaming": {
+        "label": "Gaming",
+        "hint": "1080p gaming score, 17-game average with an RTX 5090"
+      },
+      "single": {
+        "label": "Single-threaded apps",
+        "hint": "Relative single-threaded application score"
+      },
+      "multi": {
+        "label": "Multi-threaded apps",
+        "hint": "Relative multi-threaded application score"
+      }
+    },
+    "groups": {
+      "raster": "Rasterization",
+      "rt": "Ray tracing"
+    },
+    "radar": {
+      "axes": {
+        "1080": {
+          "label": "1080p",
+          "unit": "average fps, Ultra"
+        },
+        "1440": {
+          "label": "1440p",
+          "unit": "average fps, Ultra"
+        },
+        "4k": {
+          "label": "4K",
+          "unit": "average fps, Ultra"
+        },
+        "rt": {
+          "label": "Ray tracing",
+          "unit": "average fps, 1440p Ultra RT"
+        },
+        "gpuEff": {
+          "label": "Efficiency",
+          "unit": "1440p fps per watt of board power"
+        },
+        "vram": {
+          "label": "VRAM",
+          "unit": "GB of video memory"
+        },
+        "single": {
+          "label": "Single-core",
+          "unit": "relative single-threaded score"
+        },
+        "multi": {
+          "label": "Multi-core",
+          "unit": "relative multi-threaded score"
+        },
+        "gaming": {
+          "label": "Gaming",
+          "unit": "relative 1080p gaming score"
+        },
+        "cpuEff": {
+          "label": "Efficiency",
+          "unit": "multi-threaded score per watt of rated power"
+        }
+      },
+      "leftOut": "Left out because not every product has verified data: {axes}.",
+      "notEnough": "Not enough shared, verified data to draw a fair radar for these products.",
+      "title": "Overall shape",
+      "scaled": "Each axis is scaled to the best {one} we stock (100). Farther out is better.",
+      "legend": "Products on the chart",
+      "outOf": "{v}/100",
+      "caption": "Radar chart data: raw value, score out of 100 against the best in the category, and source",
+      "product": "Product",
+      "cell": "{display}, {score} out of 100, source: {source}"
+    },
+    "summary": {
+      "what": {
+        "raster-1080": "1080p gaming",
+        "raster-1440": "1440p gaming",
+        "raster-4k": "4K gaming",
+        "rt-1440": "ray tracing at 1440p",
+        "gaming": "gaming",
+        "single": "single-threaded work",
+        "multi": "heavily threaded work like rendering"
+      },
+      "gpuLead": "For {what}, the {winner} leads: {a} fps against {b} fps for the {runner} (+{lead}%).",
+      "gpuLevel": "For {what}, the {winner} and {runner} are level at {a} fps.",
+      "cpuLead": "For {what}, the {winner} scores highest ({a}% vs {b}%, +{lead}%).",
+      "cpuTie": "For {what}, the {winner} and {runner} tie at {a}%.",
+      "vram": "The {name} has the most video memory ({v}), which helps with high-resolution textures.",
+      "power": "The {name} draws the least power ({v}).",
+      "cores": "The {name} has the most cores ({v}).",
+      "tdp": "The {name} has the lowest rated power ({v}), so it's the easiest to cool.",
+      "sockets": "These use different sockets ({list}), so each needs a matching motherboard.",
+      "cheapest": "The {name} is the cheapest here at {v}.",
+      "noBench": "No independent benchmark covers the {names} yet, so {count, plural, one {it's} other {they're}} compared on specs only.",
+      "or": " or "
+    },
+    "notePairs": []
+  },
+  "build": {
+    "metaTitle": "Build Your PC",
+    "metaDescription": "Pick every part of your PC from what X Level stocks, with live compatibility checks, an estimated power draw and the total price.",
+    "crumb": "Build Your PC",
+    "title": "Build<br></br>your PC",
+    "lead": "Pick each part from what we stock. Every choice is checked against the rest of the build, live.",
+    "slotsTitle": "Parts",
+    "optional": "Optional",
+    "choose": "Choose",
+    "change": "Change",
+    "remove": "Remove",
+    "removeNamed": "Remove {name}",
+    "addAnother": "Add another drive",
+    "addMore": "Add more",
+    "qty": "Quantity",
+    "qtyOf": "Quantity of {name}",
+    "notStocked": "We don't list {name} on the site yet. Ask us and we'll quote one that fits this build.",
+    "askAbout": "Ask about {name}",
+    "slots": {
+      "cpu": {
+        "name": "Processor",
+        "hint": "Sets the socket every other part must match"
+      },
+      "cooler": {
+        "name": "CPU cooler",
+        "hint": "Some processors include a cooler in the box"
+      },
+      "motherboard": {
+        "name": "Motherboard",
+        "hint": "Socket, memory type and size of the case"
+      },
+      "ram": {
+        "name": "Memory (RAM)",
+        "hint": "Desktop memory of the board's type"
+      },
+      "gpu": {
+        "name": "Graphics card",
+        "hint": "The biggest share of gaming performance and power"
+      },
+      "storage": {
+        "name": "Storage",
+        "hint": "Add as many drives as the board takes"
+      },
+      "psu": {
+        "name": "Power supply",
+        "hint": "Sized from the estimate below",
+        "lower": "power supplies"
+      },
+      "case": {
+        "name": "Case",
+        "hint": "Must fit the board, the card and the cooler",
+        "lower": "cases"
+      },
+      "fans": {
+        "name": "Case fans",
+        "hint": "Extra airflow and lighting"
+      },
+      "paste": {
+        "name": "Thermal paste",
+        "hint": "For fitting the cooler"
+      },
+      "monitor": {
+        "name": "Monitor",
+        "hint": ""
+      },
+      "peripherals": {
+        "name": "Keyboard, mouse and headset",
+        "hint": "Add as many as you like"
+      }
+    },
+    "extras": "Extras",
+    "picker": {
+      "title": "Choose: {slot}",
+      "search": "Search {slot}…",
+      "brand": "Brand",
+      "allBrands": "All brands",
+      "price": "Price",
+      "priceRange": "{min} to {max}",
+      "keySpec": "Filter by {spec}",
+      "any": "Any",
+      "sort": "Sort",
+      "count": "{count, plural, =0 {Nothing matches} one {# part} other {# parts}}",
+      "fits": "Fits this build",
+      "doesntFit": "Doesn't fit",
+      "unverified": "Couldn't verify, ask us",
+      "selected": "In your build",
+      "pick": "Choose",
+      "pickAnyway": "Choose anyway",
+      "clear": "Clear filters",
+      "empty": "Nothing in stock matches these filters.",
+      "vendor": "Chip maker",
+      "priceMin": "Minimum price",
+      "priceMax": "Maximum price"
+    },
+    "summary": "Your build",
+    "summaryOpen": "View build",
+    "total": "Total",
+    "parts": "{count, plural, =0 {No parts yet} one {# part} other {# parts}}",
+    "watts": "Estimated power draw",
+    "wattsValue": "{watts} W",
+    "wattsPartial": "Incomplete: a chosen part has no published power figure",
+    "recommended": "Recommended power supply: {recommended} W or more",
+    "status": {
+      "empty": "Pick a processor to start",
+      "ok": "Everything checked fits",
+      "unknown": "Fits so far, some checks couldn't be verified",
+      "fail": "{count, plural, one {# compatibility problem} other {# compatibility problems}}"
+    },
+    "checksTitle": "Compatibility",
+    "checks": {
+      "socket": {
+        "ok": "Processor and motherboard share the {cpu} socket",
+        "fail": "Socket mismatch: the processor is {cpu}, the motherboard is {board}",
+        "unknown": "Couldn't verify the socket, ask us"
+      },
+      "ramForm": {
+        "fail": "This is laptop memory (SODIMM); a desktop motherboard needs DIMM modules"
+      },
+      "ramType": {
+        "ok": "{ram} memory matches the motherboard",
+        "fail": "Memory type: the RAM is {ram}, the motherboard takes {board}",
+        "unknown": "Couldn't verify the memory type, ask us"
+      },
+      "ramSlots": {
+        "ok": "{sticks} of {slots} memory slots used",
+        "fail": "{sticks} memory sticks, but the motherboard has {slots} slots",
+        "unknown": "Couldn't verify the number of memory slots, ask us"
+      },
+      "m2": {
+        "ok": "{drives} of {slots} M.2 slots used",
+        "fail": "{drives} M.2 drives, but the motherboard has {slots} M.2 slots",
+        "unknown": "Couldn't verify the motherboard's M.2 slots, ask us"
+      },
+      "coolerSocket": {
+        "ok": "The cooler fits the {socket} socket",
+        "fail": "The cooler doesn't list the {socket} socket",
+        "unknown": "Couldn't verify the cooler's socket support, ask us"
+      },
+      "caseForm": {
+        "unknown": "Couldn't verify the case fits the motherboard, ask us"
+      },
+      "gpuLength": {
+        "unknown": "Couldn't verify the case fits a {length} mm graphics card, ask us"
+      },
+      "coolerHeight": {
+        "unknown": "Couldn't verify the case fits a {height} mm cooler, ask us"
+      },
+      "psuNone": {
+        "warn": "About {watts} W under load: choose a power supply of {recommended} W or more",
+        "unknown": "Couldn't verify the power draw of every part, ask us"
+      },
+      "psuPicked": {
+        "unknown": "Couldn't verify the power supply's rating, ask us",
+        "warn": "About {watts} W under load: {recommended} W or more recommended"
+      },
+      "gpuPower": {
+        "unknown": "Couldn't verify the power supply has the card's connectors ({connectors}), ask us"
+      }
+    },
+    "addToCart": "Add Build to Cart",
+    "addedToCart": "Build added to cart",
+    "quote": "Get a Quote for This Build",
+    "quoteMessage": "Hi X Level, I'd like a quote for this build:\n{lines}\nParts total: {total}\nEstimated power draw: {watts} W (power supply {recommended} W or more)\nBuild link: {link}",
+    "quoteLine": "• {slot}: {name}{qty}",
+    "share": "Copy Build Link",
+    "copied": "Link copied",
+    "startOver": "Start Over",
+    "cleared": "Build cleared.",
+    "undo": "Undo",
+    "compare": "Compare",
+    "compareNamed": "Compare {slot}",
+    "emptyTitle": "Start with the processor",
+    "emptyBody": "It decides the socket, and with it which motherboards, memory and coolers fit. Everything after it is checked as you go.",
+    "emptyFigure": "The parts of a PC spread out in an exploded view, waiting to be assembled",
+    "startCta": "Choose a Processor",
+    "saved": "Saved on this device and in the link",
+    "eachPrice": "{price} each",
+    "missingData": "Some parts are missing published specs; their checks say so instead of guessing.",
+    "saveBuild": "Save Build",
+    "savedBuild": "Saved to My Builds",
+    "buildName": "My build {date}"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Create Account",
+    "signOut": "Sign Out",
+    "signInTitle": "Sign In to Your Account",
+    "signUpTitle": "Create Your Account",
+    "forgotTitle": "Reset Your Password",
+    "resetTitle": "Choose a New Password",
+    "signInBody": "Enter your email and password.",
+    "signUpBody": "Takes a minute. We'll email you a link to confirm it.",
+    "forgotBody": "We'll email you a link to choose a new password.",
+    "why": {
+      "checkout": "Sign in to place your order. Your cart comes with you.",
+      "saveBuild": "Sign in to save this build to your account.",
+      "syncCart": "Sign in to keep your cart on every device.",
+      "account": "Sign in to see your orders and builds."
+    },
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordHint": "At least 8 characters.",
+    "forgot": "Forgot your password?",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "backToSignIn": "Back to Sign In",
+    "submitSignIn": "Sign In",
+    "submitSignUp": "Create Account",
+    "submitForgot": "Email Me a Link",
+    "submitReset": "Save New Password",
+    "working": "Please wait…",
+    "checkEmailTitle": "Check Your Email",
+    "checkEmailBody": "We sent a confirmation link to {email}. Open it to finish creating your account, then sign in.",
+    "resetSent": "If an account exists for {email}, a reset link is on its way.",
+    "notVerified": "Please confirm your email first. We can send the link again.",
+    "resend": "Send the Link Again",
+    "resent": "Sent. Check your inbox.",
+    "invalid": "Wrong email or password.",
+    "exists": "An account with this email already exists. Try signing in.",
+    "weak": "Use at least 8 characters.",
+    "failed": "Something went wrong. Please try again.",
+    "resetDone": "Your password is changed. You can sign in now.",
+    "resetInvalid": "This reset link is invalid or has expired. Ask for a new one."
+  },
+  "account": {
+    "menu": "Account",
+    "myOrders": "My Orders",
+    "myBuilds": "My Builds",
+    "signedInAs": "Signed in as {email}",
+    "ordersTitle": "My Orders",
+    "buildsTitle": "My Builds",
+    "noOrders": "No orders yet.",
+    "noBuilds": "No saved builds yet. Save one from the PC builder.",
+    "startShopping": "Start Shopping",
+    "openBuilder": "Open the PC Builder",
+    "order": "Order",
+    "placedOn": "Placed {date}",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "total": "Total",
+    "status": "Status",
+    "view": "View order {number}",
+    "open": "Open in Builder",
+    "delete": "Delete {name}",
+    "deleted": "Build deleted.",
+    "parts": "{count, plural, one {# part} other {# parts}}",
+    "statuses": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "thanks": "Thank you! Your order is placed.",
+    "thanksBody": "Your order number is {number}. We'll call you on {phone} to confirm delivery. You pay in cash when it arrives.",
+    "delivery": "Delivery",
+    "payment": "Payment",
+    "cod": "Cash on delivery",
+    "backToOrders": "All Orders",
+    "signInPrompt": "Sign in to see your orders and saved builds.",
+    "confirmDelete": "Delete “{name}”? This can’t be undone."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "crumb": "Checkout",
+    "contact": "Contact Details",
+    "deliveryTitle": "Delivery Address",
+    "paymentTitle": "Payment",
+    "name": "Full name",
+    "phone": "Mobile number",
+    "address": "Street address",
+    "city": "City",
+    "notes": "Notes for delivery (optional)",
+    "cod": "Cash on delivery",
+    "codBody": "Pay in cash when your order arrives. We call to confirm first.",
+    "summary": "Order Summary",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery",
+    "deliveryValue": "Confirmed by phone",
+    "total": "Total",
+    "place": "Place Order",
+    "placing": "Placing Order…",
+    "empty": "Your cart is empty.",
+    "backToCart": "Back to Cart",
+    "includesBuild": "Includes your PC build",
+    "errors": {
+      "invalid": "Please check the highlighted fields.",
+      "stock": "Some items just sold out or have fewer in stock: {names}. Update your cart and try again.",
+      "gone": "Some items are no longer sold: {names}. Remove them from your cart and try again.",
+      "failed": "We couldn't place the order. Please try again."
+    },
+    "required": "Required",
+    "phoneInvalid": "Enter a valid mobile number."
+  },
+  "store": {
+    "announce": {
+      "label": "Store announcements",
+      "warranty": "Official warranty on every product",
+      "returns": "14-day returns & exchanges",
+      "pay": "Pay with Vodafone Cash or InstaPay",
+      "tested": "Custom PCs tested before delivery",
+      "whatsapp": "Order on WhatsApp: <ltr>{phone}</ltr>",
+      "delivery": "Fast delivery across Egypt"
+    },
+    "storeLocation": "Store Location",
+    "whatsappUs": "WhatsApp Us",
+    "aboutUs": "About Us",
+    "followUs": "Follow us:",
+    "callUs": "Call Us",
+    "searchPlaceholder": "Search for GPUs, laptops, components...",
+    "backToTop": "Back to top",
+    "chat": "Chat with us on WhatsApp",
+    "viewAll": "View all",
+    "prev": "Previous",
+    "next": "Next",
+    "hero": {
+      "eyebrow": "Your way to X Level",
+      "title1": "Build your",
+      "title2": "Ultimate rig",
+      "lead": "Premium gaming PCs, laptops, and PC components handpicked for performance. Explore the latest GPUs, processors, and full builds — engineered to push you to X Level.",
+      "shop": "Shop Gaming PCs",
+      "browse": "Browse Components",
+      "stats": {
+        "products": "Products in stock",
+        "categories": "Categories",
+        "genuine": "Genuine products"
+      },
+      "trust": {
+        "warranty": "2-Year Warranty",
+        "delivery": "Fast Delivery",
+        "support": "24/7 Support"
+      }
+    },
+    "scene": {
+      "dragHint": "Drag to rotate · click any part",
+      "explore": "Explore the build",
+      "close": "Close view",
+      "browse": "Browse products",
+      "canvasLabel": "Interactive 3D model of an X Level gaming PC",
+      "parts": {
+        "gpu": "Graphics Card",
+        "cooler": "CPU & Cooling",
+        "ram": "Memory",
+        "motherboard": "Motherboard",
+        "psu": "Power Supply",
+        "fans": "ARGB Fans"
+      }
+    },
+    "brands": "Trusted brands",
+    "categories": {
+      "eyebrow": "Shop by category",
+      "title": "Find exactly what you need",
+      "count": "{count, plural, =0 {Ask us} one {# product} other {# products}}"
+    },
+    "products": {
+      "eyebrow": "Shop the collection",
+      "title": "Our products",
+      "lead": "Handpicked favorites, best sellers, and the latest arrivals in one place.",
+      "tabs": {
+        "featured": "Featured",
+        "best": "Best sellers",
+        "latest": "New arrivals"
+      },
+      "tabsLabel": "Product collections"
+    },
+    "deals": {
+      "eyebrow": "Hot deals",
+      "title": "Today's best prices",
+      "lead": "Discounted gear across every category, while stock lasts.",
+      "viewAll": "View all offers",
+      "limited": "Limited-time offer",
+      "headline": "Save {percent}% on the {name}",
+      "youSave": "You save {amount}",
+      "grab": "Grab This Deal",
+      "more": "More deals",
+      "offer": "Offer",
+      "none": "No offers right now. New deals land every week — check back soon."
+    },
+    "components": {
+      "eyebrow": "Build your rig",
+      "title": "PC components",
+      "lead": "Graphics cards, processors, motherboards and everything in between."
+    },
+    "why": {
+      "eyebrow": "Why X Level",
+      "title": "Built on trust and performance",
+      "lead": "Everything you need from a hardware store, from the first question to years after delivery.",
+      "build": {
+        "title": "Expert build service",
+        "body": "Our technicians assemble, test, and stress-test every custom PC before delivery.",
+        "steps": {
+          "checked": "Parts checked for compatibility",
+          "assembled": "Assembled & cable-managed",
+          "tested": "Stress-tested under load",
+          "packed": "Packed safely & delivered"
+        }
+      },
+      "items": {
+        "warranty": {
+          "title": "Genuine Warranty",
+          "body": "Every product ships with an official manufacturer warranty and local support."
+        },
+        "delivery": {
+          "title": "Fast, Safe Delivery",
+          "body": "Nationwide delivery with careful packaging built for sensitive components."
+        },
+        "pricing": {
+          "title": "Competitive Pricing",
+          "body": "Transparent pricing on GPUs, CPUs, and full builds — no hidden markups."
+        },
+        "support": {
+          "title": "24/7 Support",
+          "body": "Reach our team any time via WhatsApp or phone for guidance and after-sales help."
+        },
+        "trust": {
+          "title": "Trusted Since Day One",
+          "body": "Thousands of builds delivered to gamers, creators, and businesses across Egypt."
+        }
+      }
+    },
+    "card": {
+      "inStock": "In stock",
+      "lowStock": "Low stock",
+      "outOfStock": "Out of stock",
+      "offer": "Offer",
+      "new": "New",
+      "bestSeller": "Best seller",
+      "was": "Was"
+    },
+    "footer": {
+      "lead": "Your destination for gaming PCs, laptops, and premium PC components in Egypt.",
+      "shop": "Shop",
+      "more": "More categories",
+      "help": "Help & policies",
+      "contact": "Contact us",
+      "links": {
+        "shipping": "Shipping & delivery",
+        "returns": "Returns & exchanges",
+        "warranty": "Warranty",
+        "payment": "Payment methods",
+        "deals": "Hot deals",
+        "about": "About Us",
+        "compare": "Compare products",
+        "build": "Build your PC"
+      },
+      "address": "1 Syria St, El Deeb Mall, Alexandria",
+      "mapTitle": "Store location on Google Maps",
+      "openMaps": "Maps",
+      "rights": "© 2026 X Level Stores. All rights reserved.",
+      "payments": "Payment methods we accept"
+    },
+    "policies": {
+      "metaTitle": "Store policies",
+      "metaDescription": "How shipping, returns, warranty, and payment work at X Level.",
+      "eyebrow": "Help & policies",
+      "title": "Store policies",
+      "lead": "How shipping, returns, warranty, and payment work at X Level.",
+      "shipping": {
+        "title": "Shipping & delivery",
+        "body": "We deliver to every governorate in Egypt. The shipping cost is confirmed by phone when we confirm your order."
+      },
+      "returns": {
+        "title": "Returns & exchanges",
+        "body": "You can return or exchange within 14 days of delivery. Message us on WhatsApp to start a request."
+      },
+      "warranty": {
+        "title": "Warranty",
+        "body": "Products come with an official manufacturer warranty, and our team handles warranty support for you."
+      },
+      "payment": {
+        "title": "Payment methods",
+        "body": "You can pay with Vodafone Cash or InstaPay. The details are shown at checkout."
+      },
+      "whatsapp": "WhatsApp Us"
+    },
+    "offers": {
+      "metaTitle": "Hot deals",
+      "metaDescription": "Discounted gaming PCs, laptops, monitors and PC components at X Level, while stock lasts."
+    },
+    "about": {
+      "eyebrow": "Who we are",
+      "spotlight": "Spotlight {n} / {total}",
+      "scroll": "Scroll to explore",
+      "spotlightLabel": "Products in the spotlight",
+      "view": "View product"
+    },
+    "category": {
+      "categories": "Categories",
+      "productsChip": "{count, plural, one {# product} other {# products}}",
+      "subcategories": "Subcategories",
+      "all": "All {name}",
+      "filters": "Filters",
+      "maxPrice": "Max price",
+      "upTo": "Up to {price}",
+      "inStockOnly": "In stock only",
+      "brand": "Brand",
+      "searchIn": "Search in {name}",
+      "found": "<b>{count}</b> {count, plural, one {product} other {products}} found",
+      "clear": "Clear filters",
+      "noMatch": "No products match these filters.",
+      "compare": "Compare {cats}",
+      "browseGroups": "Shop by group",
+      "chooseGroup": "Choose a group to explore its products.",
+      "viewAllProducts": "View all products ({count})",
+      "backToGroups": "Back to groups",
+      "otherAccessories": "Other Accessories"
+    },
+    "product": {
+      "description": "Description",
+      "specifications": "Specifications",
+      "orderNow": "Order Now",
+      "whatsapp": "WhatsApp",
+      "warranty": "Official Warranty",
+      "delivery": "Nationwide Delivery",
+      "returns": "14-Day Returns",
+      "relatedEyebrow": "You might also like",
+      "related": "Related products",
+      "offer": "Offer",
+      "noDescription": "Message us on WhatsApp for the full details of this product."
+    },
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is empty.",
+      "continue": "Continue Shopping",
+      "items": "{count, plural, one {# item} other {# items}}",
+      "proceed": "Proceed to Checkout",
+      "warranty": "Official Warranty"
+    },
+    "menu": {
+      "shopAll": "Shop all {name}"
+    },
+    "search": {
+      "eyebrow": "Search results for",
+      "count": "{count, plural, one {# result} other {# results}}"
+    },
+    "notFound": {
+      "title": "This page took a wrong turn",
+      "body": "The page you're looking for doesn't exist or may have been moved.",
+      "home": "Back to home",
+      "browse": "Browse products"
+    },
+    "checkout": {
+      "steps": {
+        "cart": "Cart",
+        "details": "Details",
+        "payment": "Payment"
+      },
+      "stepsLabel": "Checkout progress"
+    },
+    "supportChat": {
+      "open": "Ask us anything",
+      "title": "X Level Support",
+      "status": "Usually replies within minutes",
+      "close": "Close chat",
+      "greeting": "Hi there! 👋",
+      "intro": "Ask about products, shipping, warranty, returns, or your order.",
+      "popular": "Popular right now",
+      "quick": "Quick questions",
+      "placeholder": "Ask anything...",
+      "send": "Send",
+      "continue": "Continue on WhatsApp",
+      "fallback": "Our team can answer that directly. Tap below to send your question on WhatsApp.",
+      "topics": {
+        "track": {
+          "q": "Track my order",
+          "a": "Send us your order number on WhatsApp and our team will update you on its status right away."
+        },
+        "confirm": {
+          "q": "Confirm my order",
+          "a": "After you place an order, our team calls you to confirm the details and shipping cost. Haven't heard from us yet? Send your order number on WhatsApp."
+        },
+        "shipping": {
+          "q": "Shipping & delivery",
+          "a": "We deliver to every governorate in Egypt. The shipping cost is confirmed by phone when we confirm your order."
+        },
+        "warranty": {
+          "q": "Warranty",
+          "a": "Products come with an official manufacturer warranty, and our team handles warranty support for you."
+        },
+        "returns": {
+          "q": "Returns & exchanges",
+          "a": "You can return or exchange within 14 days of delivery. Message us on WhatsApp to start a request."
+        },
+        "payment": {
+          "q": "Payment methods",
+          "a": "You can pay with Vodafone Cash or InstaPay. The details are shown at checkout."
+        }
+      }
+    }
+  },
+  "monitorFilters": {
+    "shopByBrand": "Shop monitors by brand",
+    "brandHint": "Choose a brand, or use the filters to find your screen.",
+    "allMonitors": "All monitors",
+    "backToBrands": "Back to brands",
+    "resolution": "Resolution",
+    "panel": "Panel type",
+    "size": "Inch",
+    "shape": "Screen shape",
+    "sizeHint": "Size groups include 23.8″ under 24, 24.5″ under 25, and 26.5″ under 27. The exact size is shown in each product’s specifications.",
+    "activeFilters": "Selected filters",
+    "remove": "Remove {value}",
+    "resolutionValues": {
+      "fhd": "Full HD · 1080p",
+      "2k": "2K / QHD · 1440p",
+      "4k": "4K / UHD · 2160p",
+      "uwqhd": "UltraWide QHD"
+    },
+    "panelValues": {
+      "ips": "IPS",
+      "oled": "OLED (including QD-OLED)",
+      "va": "VA",
+      "tn": "TN"
+    },
+    "shapeValues": {
+      "curved": "Curved",
+      "flat": "Flat"
+    }
+  }
+}
