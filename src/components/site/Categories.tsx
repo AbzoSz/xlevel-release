@@ -115,7 +115,7 @@ export function Categories() {
                                   <span aria-hidden="true" className="size-11 shrink-0 rounded-lg bg-surface-3" />
                                 )}
                                 <span className="min-w-0 flex-1">
-                                  <span className="block truncate text-small font-medium text-ink rtl:text-right" dir="auto">
+                                  <span className="product-name block truncate text-small font-medium text-ink rtl:text-right" dir="auto">
                                     {p.name}
                                   </span>
                                   <span className="figure block text-small text-gold">{egp(p.price)}</span>

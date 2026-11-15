@@ -43,6 +43,8 @@ export type Product = {
   summary: { en: string; ar: string };
   description: { en: string; ar: string };
   stock: "in-stock" | "low-stock" | "out-of-stock";
+  /** units in stock (the cart never holds more); absent for products that don't come from the database */
+  available?: number;
   badges: ("new" | "bestseller")[];
 };
 

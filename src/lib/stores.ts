@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { products } from "./catalog";
 
 /**
  * A tiny persisted store: state lives in localStorage, every tab and component stays in sync,
@@ -58,6 +59,16 @@ const cart = persisted<CartLine[]>("xlevel-cart", [], (v): v is CartLine[] =>
 
 export const MAX_QTY = 10;
 
+/**
+ * The most of one product the cart may hold: what's in stock, and never more than MAX_QTY. `stock` comes from the
+ * caller when it has the product (tiles, the product page); otherwise the browser's catalogue is asked, and when that
+ * doesn't know the product either, only MAX_QTY applies (the server checks stock again at checkout).
+ */
+export function maxFor(slug: string, stock?: number) {
+  const s = stock ?? products[slug]?.available;
+  return Math.max(0, Math.min(MAX_QTY, s ?? MAX_QTY));
+}
+
 /** For the account cart sync (components/auth/cart-sync.ts): read, replace and watch the cart outside React. */
 export const cartStore = { get: () => cart.get(), set: (lines: CartLine[]) => cart.set(lines), subscribe: (l: () => void) => cart.subscribe(l) };
 
@@ -70,13 +81,20 @@ export function useCart() {
   return {
     lines,
     count: lines.reduce((n, l) => n + l.qty, 0),
-    add(slug: string, qty = 1) {
+    /** How many of this product are in the cart. */
+    qtyOf: (slug: string) => lines.find((l) => l.slug === slug)?.qty ?? 0,
+    /** Adds up to `qty`, never past the stock (maxFor). Returns how many were actually added. */
+    add(slug: string, qty = 1, stock?: number) {
       const cur = cart.get();
-      const hit = cur.find((l) => l.slug === slug);
-      cart.set(hit ? cur.map((l) => (l.slug === slug ? { ...l, qty: Math.min(MAX_QTY, l.qty + qty) } : l)) : [...cur, { slug, qty: Math.min(MAX_QTY, qty) }]);
+      const have = cur.find((l) => l.slug === slug)?.qty ?? 0;
+      const next = Math.min(maxFor(slug, stock), have + qty);
+      if (next <= have) return 0;
+      cart.set(have ? cur.map((l) => (l.slug === slug ? { ...l, qty: next } : l)) : [...cur, { slug, qty: next }]);
+      return next - have;
     },
-    setQty(slug: string, qty: number) {
-      cart.set(qty < 1 ? cart.get().filter((l) => l.slug !== slug) : cart.get().map((l) => (l.slug === slug ? { ...l, qty: Math.min(MAX_QTY, qty) } : l)));
+    setQty(slug: string, qty: number, stock?: number) {
+      const n = Math.min(maxFor(slug, stock), qty);
+      cart.set(n < 1 ? cart.get().filter((l) => l.slug !== slug) : cart.get().map((l) => (l.slug === slug ? { ...l, qty: n } : l)));
     },
     remove(slug: string) {
       cart.set(cart.get().filter((l) => l.slug !== slug));

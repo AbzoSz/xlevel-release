@@ -94,7 +94,7 @@ function Stage({ p, i, total, locale, animated }: { p: Product; i: number; total
       </Link>
       <div className="relative">
         <p className="font-mono text-xs font-bold tracking-[0.3em] text-accent-blue uppercase">{t("spotlight", { n: String(i + 1).padStart(2, "0"), total: String(total).padStart(2, "0") })}</p>
-        <h2 className="mt-3 font-display text-[clamp(1.6rem,4.6vw,3.4rem)] leading-[1.05] font-black text-white uppercase">{p.name}</h2>
+        <h2 className="product-name mt-3 font-display text-[clamp(1.6rem,4.6vw,3.4rem)] leading-[1.05] font-black text-white uppercase">{p.name}</h2>
         <p className="mt-3 max-w-2xl font-mono text-xs tracking-[0.2em] text-white/60 uppercase" dir="auto">
           {caption}
         </p>

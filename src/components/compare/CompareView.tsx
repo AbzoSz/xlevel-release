@@ -123,7 +123,7 @@ function PickedCard({ p, onRemove }: { p: Product; onRemove: () => void }) {
       <div className="relative aspect-square overflow-hidden rounded-(--radius) bg-void">
         <ProductImage src={p.images[0]} alt="" fill sizes="(max-width: 768px) 45vw, 22vw" className="absolute inset-0" />
       </div>
-      <Link href={productHref(p.slug)} dir="auto" className="mt-3 line-clamp-2 text-small leading-snug font-medium text-ink hover:text-gold rtl:text-right">
+      <Link href={productHref(p.slug)} dir="auto" className="product-name mt-3 line-clamp-2 text-small leading-snug font-medium text-ink hover:text-gold rtl:text-right">
         {p.name}
       </Link>
       <p className="figure mt-1 text-small text-gold">{egp(p.price)}</p>
@@ -185,7 +185,7 @@ function Picker({ catSlug, catKey, picked, onPick }: { catSlug: string; catKey: 
                       <ProductImage src={p.images[0]} alt="" fill sizes="40px" className="absolute inset-0" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="line-clamp-2 text-small text-ink rtl:text-right" dir="auto">
+                      <span className="product-name line-clamp-2 text-small text-ink rtl:text-right" dir="auto">
                         {p.name}
                       </span>
                       <span className="text-small text-soft tabular-nums">{egp(p.price)}</span>

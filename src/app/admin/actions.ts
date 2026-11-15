@@ -12,7 +12,7 @@ import { CSV_COLUMNS, productInput, slugify, type ProductInput } from "@/lib/pro
 import { matchKey, skuFromKey } from "@/lib/match-key";
 import { categoryIds, row } from "@/lib/product-write";
 import { downloadImage, removeBackdropIfUnused, removeFileIfUnused, storeBackdrop, storeImage, toWebp } from "@/lib/images-server";
-import { BACKDROP_THEMES, backdropPath, setBackdropPath, SETTINGS_TAG } from "@/lib/site-settings";
+import { BACKDROP_THEMES, backdropPath, cleanNameFormat, setBackdropPath, setNameFormat, SETTINGS_TAG } from "@/lib/site-settings";
 import { moveStock, recordMovement } from "@/lib/stock";
 import { planImport, publicPlan, runImport, type CsvRow, type ImportResult, type ImportText, type RowPlan, type StockMode } from "@/lib/csv-import";
 import { ADMIN_LOCALE_COOKIE, getAdmin, type AdminT } from "@/lib/admin-i18n";
@@ -237,6 +237,14 @@ export async function resetBackdrop(theme: string) {
   setBackdropPath(which, null);
   if (before) await removeBackdropIfUnused(before, BACKDROP_THEMES.map(backdropPath));
   updateTag(SETTINGS_TAG);
+}
+
+/** How product names look on the store. Unknown values fall back to the store default (cleanNameFormat). */
+export async function saveNameFormat(format: unknown): Promise<{ ok: boolean }> {
+  await requireAdmin();
+  setNameFormat(cleanNameFormat(format));
+  updateTag(SETTINGS_TAG);
+  return { ok: true };
 }
 
 /* ---------- CSV import (planning and writing live in lib/csv-import.ts) ---------- */

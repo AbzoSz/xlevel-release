@@ -65,7 +65,7 @@ export function ProductTile({ p, className, priority, headingLevel = "h3" }: { p
 
       <div className="flex flex-1 flex-col p-4">
         <p className="text-[11px] font-bold tracking-[0.12em] text-soft uppercase">{c.brand(p)}</p>
-        <H className="mt-1.5 line-clamp-2 min-h-[2.5em] font-heading text-[17px] leading-tight font-bold text-ink" dir="auto">
+        <H data-name="tile" className="product-name mt-1.5 line-clamp-2 min-h-[2.5em] font-heading text-[17px] leading-tight font-bold text-ink" dir="auto">
           <Link
             href={productHref(p.slug)}
             className="outline-none after:absolute after:inset-0 after:z-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-brand"
@@ -83,7 +83,7 @@ export function ProductTile({ p, className, priority, headingLevel = "h3" }: { p
             ) : null}
             <p className="font-display text-[17px] leading-tight font-extrabold whitespace-nowrap text-ink sm:text-lg">{egp(p.price)}</p>
           </div>
-          <AddToCartButton slug={p.slug} name={p.name} size="icon" className="relative z-10" />
+          <AddToCartButton slug={p.slug} name={p.name} stock={p.available} size="icon" className="relative z-10" />
         </div>
         <p className={cn("mt-2 flex items-center gap-1.5 text-[11px] font-bold tracking-[0.04em] uppercase", p.stock === "out-of-stock" ? "text-danger" : p.stock === "low-stock" ? "text-brand" : "text-success")}>
           <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />

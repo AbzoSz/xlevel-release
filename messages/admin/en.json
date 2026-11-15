@@ -435,6 +435,58 @@
     "resetDone": "{theme} backdrop reset to the default.",
     "confirmReset": "Go back to the default {theme} backdrop?",
     "failed": "The picture couldn't be uploaded.",
-    "notImage": "That file isn't an image."
+    "notImage": "That file isn't an image.",
+    "names": {
+      "title": "Product names",
+      "lead": "How product names look everywhere on the store: product cards, product pages, the cart, search and the PC builder. \"Store default\" keeps each place's own style. Saved changes go live straight away.",
+      "isDefault": "Default",
+      "isCustom": "Custom",
+      "cardsOnly": "(product cards)",
+      "font": {
+        "label": "Font",
+        "default": "Store default",
+        "display": "Orbitron",
+        "heading": "Rajdhani",
+        "body": "Inter"
+      },
+      "case": {
+        "label": "Letter case",
+        "default": "Store default",
+        "none": "As typed",
+        "capitalize": "Title Case",
+        "uppercase": "UPPERCASE",
+        "lowercase": "lowercase"
+      },
+      "weight": {
+        "label": "Weight",
+        "default": "Store default",
+        "500": "Medium",
+        "600": "Semibold",
+        "700": "Bold",
+        "800": "Extra bold"
+      },
+      "size": {
+        "label": "Size",
+        "default": "Store default",
+        "sm": "Small",
+        "lg": "Large",
+        "xl": "Extra large"
+      },
+      "lines": {
+        "label": "Lines shown",
+        "default": "Store default (2)",
+        "1": "1 line",
+        "3": "3 lines"
+      },
+      "preview": "Preview",
+      "pageTitle": "Product page title",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Product name format saved.",
+      "reset": "Reset to default",
+      "resetDone": "Product names are back to the store default.",
+      "unsaved": "Unsaved changes",
+      "failed": "The format couldn't be saved."
+    }
   }
 }

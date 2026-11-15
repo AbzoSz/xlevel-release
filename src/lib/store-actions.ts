@@ -80,7 +80,16 @@ export async function mergeCart(guest: Line[], max: number): Promise<Line[] | nu
   if (!user) return null;
   const merged = new Map(readCart(user.id).map((l) => [l.slug, l.qty]));
   for (const l of linesSchema.parse(guest)) merged.set(l.slug, Math.min(max, (merged.get(l.slug) ?? 0) + l.qty));
-  const lines = [...merged].map(([slug, qty]) => ({ slug, qty }));
+  // never more than is in stock (sold-out lines stay, so the cart can say so)
+  const stock = new Map(
+    merged.size
+      ? db.select({ slug: P.slug, stock: P.stock }).from(P).where(inArray(P.slug, [...merged.keys()])).all().map((r) => [r.slug, r.stock] as const)
+      : []
+  );
+  const lines = [...merged].map(([slug, qty]) => {
+    const left = stock.get(slug);
+    return { slug, qty: left && left > 0 ? Math.min(qty, left) : qty };
+  });
   writeCart(user.id, lines);
   return lines;
 }

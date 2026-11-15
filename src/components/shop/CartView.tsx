@@ -9,7 +9,7 @@ import { ArrowRight, MessageCircle, Minus, Plus, ShieldCheck, ShoppingBag, Trash
 import { contact } from "@/data/contact";
 import { categoryHref, productHref, products } from "@/lib/catalog";
 import { useFormat } from "@/lib/format";
-import { MAX_QTY, useCart, type CartLine } from "@/lib/stores";
+import { maxFor, useCart, type CartLine } from "@/lib/stores";
 import { ProductImage } from "@/components/shop/ProductImage";
 
 const subscribeNoop = () => () => {};
@@ -27,6 +27,15 @@ export function CartView() {
   const hydrated = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const lines = cart.lines.map((l) => ({ ...l, p: products[l.slug] })).filter((l) => l.p);
   const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
+  // stock can drop after something went into the cart: trim lines to what's left, and flag the sold-out ones
+  const soldOut = lines.filter((l) => maxFor(l.p.slug, l.p.available) === 0);
+  const over = lines.filter((l) => {
+    const cap = maxFor(l.p.slug, l.p.available);
+    return cap > 0 && l.qty > cap;
+  });
+  useEffect(() => {
+    if (hydrated) over.forEach((l) => cart.setQty(l.p.slug, l.qty, l.p.available));
+  });
   // removals happen at once but can be taken back for a few seconds
   const [undo, setUndo] = useState<{ message: string; prev: CartLine[] } | null>(null);
   useEffect(() => {
@@ -101,10 +110,15 @@ export function CartView() {
               <div className="flex min-w-0 flex-1 flex-col gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-bold tracking-[0.1em] text-soft uppercase">{c.brand(p)}</p>
-                  <Link href={productHref(p.slug)} dir="auto" className="line-clamp-2 font-heading text-lg font-bold text-ink hover:text-brand rtl:text-right">
+                  <Link href={productHref(p.slug)} dir="auto" className="product-name line-clamp-2 font-heading text-lg font-bold text-ink hover:text-brand rtl:text-right">
                     {p.name}
                   </Link>
                   <p className="mt-1 text-small text-soft tabular-nums">{t("each", { price: egp(p.price) })}</p>
+                  {maxFor(p.slug, p.available) === 0 ? (
+                    <p className="mt-1 text-small font-semibold text-danger">{t("lineSoldOut")}</p>
+                  ) : p.available !== undefined && qty >= p.available ? (
+                    <p className="mt-1 text-small font-semibold text-brand">{ts("onlyLeft", { count: p.available })}</p>
+                  ) : null}
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <div role="group" aria-label={ts("quantityOf", { name: p.name })} className="flex items-center rounded-full border border-surface-3 bg-surface-2">
@@ -112,7 +126,7 @@ export function CartView() {
                       <Minus className="size-4" aria-hidden="true" />
                     </button>
                     <output className="w-8 text-center text-body font-semibold tabular-nums">{qty}</output>
-                    <button type="button" className={step} onClick={() => cart.setQty(p.slug, qty + 1)} disabled={qty >= MAX_QTY} aria-label={ts("oneMore")}>
+                    <button type="button" className={step} onClick={() => cart.setQty(p.slug, qty + 1, p.available)} disabled={qty >= maxFor(p.slug, p.available)} aria-label={ts("oneMore")}>
                       <Plus className="size-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -150,7 +164,18 @@ export function CartView() {
             </div>
           </dl>
           <div className="mt-6 grid gap-2">
-            <button type="button" className="btn-primary" aria-describedby="checkout-note" onClick={() => requireAuth(() => router.push("/checkout"), "checkout")}>
+            {soldOut.length ? (
+              <p role="alert" className="rounded-xl bg-danger/10 px-3 py-2 text-sm font-semibold text-danger">
+                {t("removeSoldOut")}
+              </p>
+            ) : null}
+            <button
+              type="button"
+              className="btn-primary disabled:cursor-not-allowed disabled:opacity-50"
+              aria-describedby="checkout-note"
+              disabled={soldOut.length > 0}
+              onClick={() => requireAuth(() => router.push("/checkout"), "checkout")}
+            >
               {tc("proceed")}
               <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
             </button>

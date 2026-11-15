@@ -557,7 +557,10 @@
     "moreOf": "More {name}",
     "metaDescription": "{name} by {brand}, {price} at X Level, Egypt. {specs}.",
     "categoryMeta": "{tagline}. {count} products at X Level, Egypt.",
-    "subMeta": "{sub} at X Level: {count} in stock."
+    "subMeta": "{sub} at X Level: {count} in stock.",
+    "soldOut": "Out of stock",
+    "allInCart": "All {count} in stock are in your cart",
+    "onlyLeft": "Only {count} left in stock"
   },
   "cart": {
     "title": "Your cart",
@@ -586,7 +589,9 @@
     "emptyCart": "Empty Cart",
     "checkout": "Checkout",
     "checkoutNote2": "Cash on delivery. Sign in at checkout; your cart comes with you.",
-    "keepCart": "Sign in to keep this cart on all your devices"
+    "keepCart": "Sign in to keep this cart on all your devices",
+    "lineSoldOut": "Sold out since you added it. Remove it to check out.",
+    "removeSoldOut": "Some items have sold out. Remove them to check out."
   },
   "search": {
     "title": "Search",
@@ -884,27 +889,33 @@
     "slots": {
       "cpu": {
         "name": "Processor",
-        "hint": "Sets the socket every other part must match"
+        "hint": "Sets the socket every other part must match",
+        "lower": "processors"
       },
       "cooler": {
         "name": "CPU cooler",
-        "hint": "Some processors include a cooler in the box"
+        "hint": "Some processors include a cooler in the box",
+        "lower": "CPU coolers"
       },
       "motherboard": {
         "name": "Motherboard",
-        "hint": "Socket, memory type and size of the case"
+        "hint": "Socket, memory type and size of the case",
+        "lower": "motherboards"
       },
       "ram": {
         "name": "Memory (RAM)",
-        "hint": "Desktop memory of the board's type"
+        "hint": "Desktop memory of the board's type",
+        "lower": "memory kits"
       },
       "gpu": {
         "name": "Graphics card",
-        "hint": "The biggest share of gaming performance and power"
+        "hint": "The biggest share of gaming performance and power",
+        "lower": "graphics cards"
       },
       "storage": {
         "name": "Storage",
-        "hint": "Add as many drives as the board takes"
+        "hint": "Add as many drives as the board takes",
+        "lower": "drives"
       },
       "psu": {
         "name": "Power supply",
@@ -918,19 +929,23 @@
       },
       "fans": {
         "name": "Case fans",
-        "hint": "Extra airflow and lighting"
+        "hint": "Extra airflow and lighting",
+        "lower": "case fans"
       },
       "paste": {
         "name": "Thermal paste",
-        "hint": "For fitting the cooler"
+        "hint": "For fitting the cooler",
+        "lower": "thermal paste"
       },
       "monitor": {
         "name": "Monitor",
-        "hint": ""
+        "hint": "",
+        "lower": "monitors"
       },
       "peripherals": {
         "name": "Keyboard, mouse and headset",
-        "hint": "Add as many as you like"
+        "hint": "Add as many as you like",
+        "lower": "keyboards, mice and headsets"
       }
     },
     "extras": "Extras",

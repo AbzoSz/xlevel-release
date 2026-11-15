@@ -214,7 +214,7 @@ function SlotRow({ slot, api, checks: cs, onPick }: { slot: Slot; api: BuildApi;
                 {p.images[0] ? <ProductImage src={p.images[0]} alt="" fill sizes="56px" className="absolute inset-0" /> : null}
               </Link>
               <div className="min-w-0 flex-1 basis-40">
-                <Link href={productHref(p.slug)} dir="auto" className="line-clamp-2 text-small leading-snug font-medium text-ink hover:text-gold rtl:text-right">
+                <Link href={productHref(p.slug)} dir="auto" className="product-name line-clamp-2 text-small leading-snug font-medium text-ink hover:text-gold rtl:text-right">
                   {p.name}
                 </Link>
                 <p className="figure mt-0.5 text-small text-gold">{qty > 1 ? t("eachPrice", { price: egp(p.price) }) : egp(p.price)}</p>

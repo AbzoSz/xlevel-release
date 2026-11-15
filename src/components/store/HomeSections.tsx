@@ -210,7 +210,7 @@ export function HotDeals({ deals }: { deals: Product[] }) {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[11px] font-bold tracking-[0.1em] text-soft uppercase">{c.brand(p)}</span>
-                        <span className="mt-0.5 block truncate font-heading text-base font-bold text-ink group-hover:text-brand">{p.name}</span>
+                        <span className="product-name mt-0.5 block truncate font-heading text-base font-bold text-ink group-hover:text-brand">{p.name}</span>
                         <span className="mt-1 flex flex-wrap items-baseline gap-x-2">
                           <span className="font-display text-lg font-extrabold text-brand">{egp(p.price)}</span>
                           {p.oldPrice ? <span className="text-xs text-soft line-through">{egp(p.oldPrice)}</span> : null}

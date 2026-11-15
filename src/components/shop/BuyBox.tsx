@@ -7,7 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import type { Product } from "@/data/types";
 import { contact } from "@/data/contact";
 import { useFormat } from "@/lib/format";
-import { MAX_QTY, useCart } from "@/lib/stores";
+import { maxFor, useCart } from "@/lib/stores";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { AddToCartButton, CompareButton } from "./ProductActions";
 
@@ -15,36 +15,45 @@ export function BuyBox({ p, buildSlot }: { p: Product; buildSlot?: string | null
   const t = useTranslations("shop");
   const tp = useTranslations("store.product");
   const { egp } = useFormat();
-  const { add } = useCart();
+  const cart = useCart();
   const { requireAuth } = useAuth();
   const router = useRouter();
-  const [qty, setQty] = useState(1);
+  const [picked, setQty] = useState(1);
+  // the stepper stops at what's still in stock after what's already in the cart
+  const cap = maxFor(p.slug, p.available);
+  const left = Math.max(0, cap - cart.qtyOf(p.slug));
+  const qty = Math.max(1, Math.min(picked, left));
+  const soldOut = cap === 0;
   const text = encodeURIComponent(t("orderMessage", { qty, name: p.name, price: egp(p.price) }));
   const step =
     "grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-brand disabled:text-steel disabled:hover:bg-transparent";
   // Order Now: straight to checkout with this quantity in the cart
   const orderNow = () => {
-    add(p.slug, qty);
+    cart.add(p.slug, left > 0 ? qty : 0, p.available);
     requireAuth(() => router.push("/checkout"), "checkout");
   };
   return (
     <div className="mt-7 grid gap-3">
       <div className="flex flex-wrap items-stretch gap-3">
         <div role="group" aria-label={t("quantity")} className="flex h-12 items-center rounded-full border border-surface-3 bg-surface-1 px-0.5">
-          <button type="button" className={step} onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label={t("fewer")}>
+          <button type="button" className={step} onClick={() => setQty(Math.max(1, qty - 1))} disabled={qty <= 1 || left === 0} aria-label={t("fewer")}>
             <Minus className="size-4" aria-hidden="true" />
           </button>
           <output aria-live="polite" aria-label={t("quantityValue", { qty })} className="w-8 text-center text-base font-bold text-ink tabular-nums">
             {qty}
           </output>
-          <button type="button" className={step} onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} disabled={qty >= MAX_QTY} aria-label={t("oneMore")}>
+          <button type="button" className={step} onClick={() => setQty(Math.min(left, qty + 1))} disabled={qty >= left} aria-label={t("oneMore")}>
             <Plus className="size-4" aria-hidden="true" />
           </button>
         </div>
-        <AddToCartButton slug={p.slug} name={p.name} qty={qty} size="outline" className="flex-1" />
+        <AddToCartButton slug={p.slug} name={p.name} qty={qty} stock={p.available} size="outline" className="flex-1" />
       </div>
+      {/* the button itself says when everything in stock is already in the cart */}
+      {left > 0 && p.available !== undefined && p.available <= 3 ? (
+        <p className="-mt-1 text-sm font-semibold text-brand">{t("onlyLeft", { count: p.available })}</p>
+      ) : null}
       <div className="grid gap-3 sm:grid-cols-2">
-        <button type="button" onClick={orderNow} disabled={p.stock === "out-of-stock"} className="btn-primary min-h-12 disabled:opacity-50">
+        <button type="button" onClick={orderNow} disabled={soldOut} className="btn-primary min-h-12 disabled:opacity-50">
           <ShoppingCart className="size-4" aria-hidden="true" />
           {tp("orderNow")}
         </button>

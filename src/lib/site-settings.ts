@@ -3,6 +3,9 @@ import { eq, inArray } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db, schema } from "@/db";
 import { imageUrl } from "./catalog-server";
+import { cleanNameFormat, DEFAULT_NAME_FORMAT, type NameFormat } from "./site-settings-shared";
+
+export { cleanNameFormat, DEFAULT_NAME_FORMAT, NAME_FORMAT_OPTIONS, type NameFormat } from "./site-settings-shared";
 
 /** Every cached settings read carries this tag; admin changes call updateTag(SETTINGS_TAG). */
 export const SETTINGS_TAG = "site-settings";
@@ -51,4 +54,25 @@ export async function getProductBackdrops(): Promise<ProductBackdrops> {
     return path ? { url: imageUrl(path), custom: true } : { url: DEFAULT_BACKDROPS[theme], custom: false };
   };
   return { dark: pick("dark"), light: pick("light") };
+}
+
+/* ---------- product name format ---------- */
+
+const NAME_FORMAT_KEY = "product_name_format";
+
+export function setNameFormat(f: NameFormat) {
+  const value = JSON.stringify(cleanNameFormat(f));
+  db.insert(S).values({ key: NAME_FORMAT_KEY, value }).onConflictDoUpdate({ target: S.key, set: { value, updatedAt: new Date() } }).run();
+}
+
+export async function getNameFormat(): Promise<NameFormat> {
+  "use cache";
+  cacheTag(SETTINGS_TAG);
+  cacheLife("max");
+  const row = db.select({ value: S.value }).from(S).where(eq(S.key, NAME_FORMAT_KEY)).get();
+  try {
+    return cleanNameFormat(row ? JSON.parse(row.value) : null);
+  } catch {
+    return DEFAULT_NAME_FORMAT;
+  }
 }

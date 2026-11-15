@@ -56,6 +56,7 @@ export async function getCatalog(): Promise<Product[]> {
       summary: { en: p.summaryEn, ar: p.summaryAr },
       description: { en: p.descriptionEn, ar: p.descriptionAr },
       stock: stockLabel(p.stock),
+      available: Math.max(0, p.stock),
       badges: p.badges,
     };
   });

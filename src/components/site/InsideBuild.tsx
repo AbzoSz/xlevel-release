@@ -52,7 +52,7 @@ export function InsideBuild() {
                   <p className="text-small text-soft">
                     {c.catName(part.category)} · {c.catTagline(part.category)}
                   </p>
-                  <h3 className="text-body leading-snug font-medium text-ink underline-offset-4 group-hover:underline rtl:text-right" dir="auto">
+                  <h3 className="product-name text-body leading-snug font-medium text-ink underline-offset-4 group-hover:underline rtl:text-right" dir="auto">
                     {p.name}
                   </h3>
                   <p className="text-small text-soft">

@@ -5,7 +5,7 @@ import { Check, Plus, Scale, ShoppingBag, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { announce, compareBySlug } from "@/lib/compare";
-import { MAX_COMPARE, useCart, useCompare } from "@/lib/stores";
+import { MAX_COMPARE, maxFor, useCart, useCompare } from "@/lib/stores";
 import { cn } from "cn";
 
 function useFlash(ms = 1600) {
@@ -22,50 +22,76 @@ function useFlash(ms = 1600) {
   ] as const;
 }
 
-/** Adds one to the cart and says so for a moment, in place. */
-export function AddToCartButton({ slug, name, qty = 1, size = "xl", className }: { slug: string; name: string; qty?: number; size?: "xl" | "icon" | "outline"; className?: string }) {
-  const { add } = useCart();
+/**
+ * Adds to the cart and says so for a moment, in place. `stock` is the product's units in stock: the button never
+ * puts more than that in the cart, and turns into a disabled "out of stock" / "all in your cart" state instead.
+ */
+export function AddToCartButton({
+  slug,
+  name,
+  qty = 1,
+  stock,
+  size = "xl",
+  className,
+}: {
+  slug: string;
+  name: string;
+  qty?: number;
+  stock?: number;
+  size?: "xl" | "icon" | "outline";
+  className?: string;
+}) {
+  const cart = useCart();
   const t = useTranslations("shop");
   const [done, flash] = useFlash();
+  const cap = maxFor(slug, stock);
+  const soldOut = cap === 0;
+  const full = !soldOut && cart.qtyOf(slug) >= cap;
+  const blocked = soldOut || full;
   const onClick = () => {
-    add(slug, qty);
-    flash();
+    if (cart.add(slug, qty, stock) > 0) flash();
   };
+  // why the button is off, for its label and tooltip
+  const why = soldOut ? t("soldOut") : full ? t("allInCart", { count: cap }) : null;
   if (size === "icon") {
     return (
       <button
         type="button"
         onClick={onClick}
-        aria-label={done ? t("addedNamed", { name }) : t("addNamed", { name })}
+        disabled={blocked && !done}
+        title={why ?? undefined}
+        aria-label={why ? `${name}: ${why}` : done ? t("addedNamed", { name }) : t("addNamed", { name })}
         className={cn(
-          "grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-[#0a0a0a] shadow-[0_8px_20px_-8px_var(--brand-glow)] transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-95 motion-reduce:hover:scale-100",
+          "grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-[#0a0a0a] shadow-[0_8px_20px_-8px_var(--brand-glow)] transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-95 disabled:cursor-not-allowed disabled:from-surface-3 disabled:to-surface-3 disabled:text-steel disabled:shadow-none disabled:hover:scale-100 motion-reduce:hover:scale-100",
           className
         )}
       >
-        {done ? <Check className="size-4" strokeWidth={3} aria-hidden="true" /> : <Plus className="size-4" strokeWidth={3} aria-hidden="true" />}
+        {done || full ? <Check className="size-4" strokeWidth={3} aria-hidden="true" /> : <Plus className="size-4" strokeWidth={3} aria-hidden="true" />}
       </button>
     );
   }
+  const label = done ? t("addedToCart") : (why ?? t("addToCart"));
   if (size === "outline") {
     // the product page's secondary action: an outlined pill in the brand colour
     return (
       <button
         type="button"
         onClick={onClick}
+        disabled={blocked && !done}
         className={cn(
-          "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-surface-3 bg-surface-1 px-6 text-sm font-bold text-brand transition-colors hover:border-brand/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+          "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-surface-3 bg-surface-1 px-6 text-sm font-bold text-brand transition-colors hover:border-brand/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:text-steel disabled:hover:border-surface-3",
           className
         )}
       >
-        {done ? <Check className="size-4" aria-hidden="true" /> : <ShoppingCart className="size-4" aria-hidden="true" />}
-        <span aria-live="polite">{done ? t("addedToCart") : t("addToCart")}</span>
+        {done || full ? <Check className="size-4" aria-hidden="true" /> : <ShoppingCart className="size-4" aria-hidden="true" />}
+        <span aria-live="polite">{label}</span>
       </button>
     );
   }
   return (
-    <Button variant="molten" size="xl" onClick={onClick} className={className}>
-      {done ? <Check aria-hidden="true" /> : <ShoppingBag aria-hidden="true" />}
-      <span aria-live="polite">{done ? t("addedToCart") : t("addToCart")}</span>
+    <Button variant="molten" size="xl" onClick={onClick} disabled={blocked && !done} className={className}>
+      {done || full ? <Check aria-hidden="true" /> : <ShoppingBag aria-hidden="true" />}
+      <span aria-live="polite">{label}</span>
     </Button>
   );
 }

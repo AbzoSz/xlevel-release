@@ -132,7 +132,7 @@ export function SupportChat({ popular }: { popular: ChatProduct[] }) {
                           <span className="force-dark relative block aspect-square bg-surface-2">
                             {p.image ? <ProductImage src={p.image} alt="" fill sizes="170px" className="absolute inset-0" imageClassName="object-cover" /> : null}
                           </span>
-                          <span className="line-clamp-2 px-3 py-2 text-xs font-semibold text-ink transition-colors group-hover:text-brand">{p.name}</span>
+                          <span className="product-name line-clamp-2 px-3 py-2 text-xs font-semibold text-ink transition-colors group-hover:text-brand">{p.name}</span>
                         </Link>
                       </li>
                     ))}

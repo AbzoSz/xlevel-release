@@ -231,7 +231,7 @@ function Row({ slot, p, fit, chosen, onPick, price }: { slot: Slot; p: Product; 
         {p.images[0] ? <ProductImage src={p.images[0]} alt="" fill sizes="64px" className="absolute inset-0" imageClassName={cn(bad && "grayscale")} /> : null}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 text-small leading-snug font-medium text-ink rtl:text-right" dir="auto">
+        <span className="product-name line-clamp-2 text-small leading-snug font-medium text-ink rtl:text-right" dir="auto">
           {p.name}
         </span>
         <span className="mt-0.5 block truncate text-[12px] text-soft">
