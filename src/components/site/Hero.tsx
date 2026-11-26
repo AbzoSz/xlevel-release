@@ -24,6 +24,18 @@ const TRUST = [
   { key: "support", Icon: Headset },
 ] as const;
 
+/** The case's lighting colours the visitor can switch between; names are store.scene.glow.<id>. */
+const RGB_OPTIONS = [
+  { id: "cobalt", value: "#2f7dff" },
+  { id: "molten", value: "#ff7a1a" },
+  { id: "ember", value: "#ff2d3d" },
+  { id: "violet", value: "#a855f7" },
+  { id: "ice", value: "#38d9ff" },
+  { id: "acid", value: "#39ff88" },
+] as const;
+type RgbId = (typeof RGB_OPTIONS)[number]["id"];
+const RGB_KEY = "xlevel-rgb";
+
 /** The 3D case's parts → the build's parts in labels.ts (which name the real products). */
 const PART_SOURCE: Record<CasePartKey, (typeof BUILD_LABELS)[number]["id"]> = {
   gpu: "gpu",
@@ -50,6 +62,23 @@ export function Hero() {
   const statsRef = useRef<HTMLDListElement>(null);
   const tier = useTier();
   const [show3d, setShow3d] = useState(false);
+  // the visitor's last lighting colour (a per-browser convenience: storage may be blocked). Only the 3D scene, which
+  // mounts after hydration, reads it, so the server's default never meets a different client value in the markup.
+  const [rgbId, setRgbId] = useState<RgbId>(() => {
+    try {
+      const saved = typeof window === "undefined" ? null : localStorage.getItem(RGB_KEY);
+      return saved && RGB_OPTIONS.some((o) => o.id === saved) ? (saved as RgbId) : "cobalt";
+    } catch {
+      return "cobalt";
+    }
+  });
+  const rgb = RGB_OPTIONS.find((o) => o.id === rgbId)?.value ?? RGB_OPTIONS[0].value;
+  const pickRgb = (id: RgbId) => {
+    setRgbId(id);
+    try {
+      localStorage.setItem(RGB_KEY, id);
+    } catch {}
+  };
 
   const parts = useMemo<CasePart[]>(
     () =>
@@ -98,7 +127,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-surface-3 bg-ground">
+    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-surface-3">
       {/* backdrop: the grid, an orange pool on the left, a blue one behind the case, and two light beams */}
       <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
       <div aria-hidden="true" className="absolute -start-40 top-1/3 -z-10 size-[620px] rounded-full bg-brand/20 blur-[140px]" />
@@ -156,6 +185,23 @@ export function Hero() {
           <div aria-hidden="true" className="absolute inset-x-[15%] bottom-[8%] h-10 rounded-full bg-accent-blue/25 blur-2xl" />
           {show3d ? (
             <CaseScene
+              rgbColor={rgb}
+              controls={
+                <fieldset className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-white/12 bg-[rgba(10,12,18,0.78)] p-1 shadow-lg backdrop-blur-md">
+                  <legend className="sr-only">{ts("lighting")}</legend>
+                  {RGB_OPTIONS.map((o) => (
+                    <label key={o.id} className="relative grid size-8 cursor-pointer place-items-center rounded-full" title={ts(`glow.${o.id}`)}>
+                      <input type="radio" name="hero-rgb" value={o.id} checked={rgbId === o.id} onChange={() => pickRgb(o.id)} className="peer sr-only" />
+                      <span
+                        aria-hidden="true"
+                        className="size-4.5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-[#0a0c12] transition-[box-shadow,transform] duration-200 peer-checked:ring-white peer-focus-visible:ring-brand hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100"
+                        style={{ background: o.value, boxShadow: `0 0 12px ${o.value}` }}
+                      />
+                      <span className="sr-only">{ts(`glow.${o.id}`)}</span>
+                    </label>
+                  ))}
+                </fieldset>
+              }
               parts={parts}
               text={{ dragHint: ts("dragHint"), explore: ts("explore"), close: ts("close"), browse: ts("browse"), canvasLabel: ts("canvasLabel") }}
             />

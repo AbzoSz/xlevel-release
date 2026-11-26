@@ -4,16 +4,19 @@ import { useEffect, useRef } from "react";
 import { cn } from "cn";
 
 /*
- * Light-mode smoke: fine, curling filaments over deep navy, blue on the left, gold on the right, mixing in the middle.
+ * Light-mode smoke: soft, slowly rising smoke over the light theme's pale ground, cool blue on the left and the brand's
+ * warm orange on the right, mixing in the middle.
  *
  * Originally ported from Investor Jinni's ShaderBackground (raw WebGL, one full-screen pass). The look now:
- *  - domain warping, p + 4·fbm(p + 4·fbm(p)), bends the noise into curls; the warped field is then turned into thin
- *    ridged filaments (1 − |2n − 1|, sharpened with a high power) instead of soft fbm clouds, at two scales
- *  - a slow low-frequency mask leaves rich darkness between the wisps
- *  - colour by horizontal position (blue → gold) with a little drift from the warp, brighter tint at the ridge cores
- *  - a luminance ceiling (relative luminance 0.09) keeps light text at WCAG AA on the brightest smoke
+ *  - domain warping, p + k·fbm(p + k·fbm(p)), bends the noise into curls; the density is a soft threshold of the warped
+ *    field (billows with feathered edges), plus faint low-power strands inside them. No sharp ridged lines: those read
+ *    as light through water rather than smoke
+ *  - the field drifts upward over time, so it rises like smoke
+ *  - a slow low-frequency mask leaves clear ground between the plumes
+ *  - colour by horizontal position (blue → orange) with a little drift from the warp, denser tint in the thick parts
+ *  - a luminance floor (relative luminance 0.72) keeps the dark text at WCAG AA on the densest smoke
  *  - every colour comes from the --smoke-* tokens
- *  - mounted once and kept: paused and hidden in dark mode, recoloured and resumed when light mode comes on
+ *  - mounted once and kept: paused and hidden in dark mode, resumed when light mode comes on
  *  - cost: drawn at a fraction of CSS resolution with DPR capped, ~30fps, paused when the tab is hidden or the page
  *    isn't in light mode, a single still frame under prefers-reduced-motion
  *  - Next.js: a client component that renders an empty layer on the server and starts after mount, so no mismatch
@@ -29,12 +32,12 @@ precision mediump float;
 uniform float u_time;
 uniform vec2 u_resolution;
 uniform float u_scroll;
-uniform vec3 u_base;    // deep navy
-uniform vec3 u_base2;   // lifted navy
+uniform vec3 u_base;    // the page ground
+uniform vec3 u_base2;   // lifted ground, toward the middle
 uniform vec3 u_blue;    // blue smoke body
-uniform vec3 u_blueHi;  // blue at the bright cores
-uniform vec3 u_gold;    // gold smoke body
-uniform vec3 u_goldHi;  // gold at the bright cores
+uniform vec3 u_blueHi;  // blue where the smoke is thickest
+uniform vec3 u_gold;    // warm smoke body
+uniform vec3 u_goldHi;  // warm where the smoke is thickest
 
 float hash21(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -62,49 +65,45 @@ float fbm(vec2 p) {
   }
   return total;
 }
-// thin bright lines where the field crosses its middle value
-float ridge(float n, float sharp) {
-  return pow(1.0 - abs(2.0 * n - 1.0), sharp);
-}
 vec3 toLinear(vec3 c) { return pow(c, vec3(2.2)); }
 
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / u_resolution.y;
   float aspect = u_resolution.x / u_resolution.y;
-  float t = u_time * 0.035;
-  // stretched vertically: smoke rises in long strands rather than round blots
-  vec2 p = uv * vec2(1.9, 1.0) + vec2(0.0, -0.15 * u_scroll);
+  float t = u_time * 0.03;
+  // stretched a little vertically and drifting up: smoke rises in tall plumes
+  vec2 p = uv * vec2(1.5, 1.0) + vec2(0.0, -0.15 * u_scroll - t * 1.2);
 
   // domain warp: the curls
   vec2 q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, 1.3) - t));
-  vec2 r = vec2(fbm(p + 3.0 * q + vec2(1.7, 9.2) + 0.7 * t), fbm(p + 3.0 * q + vec2(8.3, 2.8) - 0.6 * t));
-  float n1 = fbm(p + 3.2 * r);
-  float n2 = fbm(p * 2.3 + 3.0 * r + vec2(3.1, 7.7));
-  float n3 = fbm(p * 3.7 + 2.5 * r + 1.5 * q + vec2(9.4, 2.2));
+  vec2 r = vec2(fbm(p + 2.6 * q + vec2(1.7, 9.2) + 0.5 * t), fbm(p + 2.6 * q + vec2(8.3, 2.8) - 0.4 * t));
+  float n1 = fbm(p + 2.4 * r);                          // the billows
+  float n2 = fbm(p * 2.4 + 2.0 * r + vec2(3.1, 7.7));   // finer wisps inside them
 
-  // filaments: a broad wisp and a finer one riding inside it
-  float fil = ridge(n1, 12.0) * 0.85 + ridge(n2, 20.0) * 0.6 + ridge(n3, 30.0) * 0.45;
-  // darkness between the wisps: only some regions carry smoke at any time
-  float body0 = fbm(p * 0.6 + q * 1.2 - vec2(t * 0.5, 0.0));
-  float mask = smoothstep(0.18, 0.58, body0);
-  float smoke = clamp(fil * mask * 1.2, 0.0, 1.0);
-  // a faint glow where the smoke is thickest, so each side keeps its colour between the filaments
-  float haze = smoothstep(0.3, 0.8, body0) * smoothstep(0.2, 0.9, n1);
+  // clear ground between the plumes: only some regions carry smoke at any time
+  float body0 = fbm(p * 0.55 + q - vec2(t * 0.4, 0.0));
+  float mask = smoothstep(0.12, 0.52, body0);
+  float dens = n1 * 0.72 + n2 * 0.38;
+  float smoke = smoothstep(0.3, 0.72, dens) * mask;
+  // soft strands (a low-power ridge) so the curls read as drifting smoke
+  float strand = pow(1.0 - abs(2.0 * n2 - 1.0), 3.0) * smoothstep(0.3, 0.7, dens) * mask;
+  smoke = clamp(smoke + strand * 0.3, 0.0, 1.0);
 
-  // blue on the left, gold on the right, a soft mix in the middle that drifts with the warp
-  float side = smoothstep(-0.35, 0.35, uv.x / aspect + 0.18 * (r.x - 0.5));
+  // blue on the left, orange on the right, a soft mix in the middle that drifts with the warp
+  float side = smoothstep(-0.4, 0.4, uv.x / aspect + 0.2 * (r.x - 0.5));
   vec3 body = mix(u_blue, u_gold, side);
   vec3 core = mix(u_blueHi, u_goldHi, side);
-  vec3 tint = mix(body, core, smoothstep(0.45, 1.0, smoke));
+  vec3 tint = mix(body, core, smoothstep(0.5, 1.0, smoke));
 
-  // navy ground, a little lifted toward the middle of the screen
-  vec3 col = mix(u_base, u_base2, 0.6 * (1.0 - smoothstep(0.2, 1.1, length(uv * vec2(0.7, 1.0)))));
-  col = mix(col, body, haze * 0.2);
+  // the pale ground, a little lifted toward the middle of the screen
+  vec3 col = mix(u_base, u_base2, 0.7 * (1.0 - smoothstep(0.1, 1.0, length(uv * vec2(0.7, 1.0)))));
   col = mix(col, tint, smoke);
 
-  // luminance ceiling: light text keeps WCAG AA on the brightest wisp
-  float lum = dot(toLinear(col), vec3(0.2126, 0.7152, 0.0722));
-  col *= pow(min(1.0, 0.09 / max(lum, 1e-4)), 1.0 / 2.2);
+  // luminance floor: the dark text keeps WCAG AA on the densest smoke
+  vec3 lin = toLinear(col);
+  float lum = dot(lin, vec3(0.2126, 0.7152, 0.0722));
+  lin = mix(lin, vec3(1.0), clamp((0.72 - lum) / max(1.0 - lum, 1e-4), 0.0, 1.0));
+  col = pow(lin, vec3(1.0 / 2.2));
   col += (hash21(gl_FragCoord.xy + u_time) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
 }

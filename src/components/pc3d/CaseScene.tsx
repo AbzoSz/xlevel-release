@@ -796,7 +796,8 @@ const useReducedMotion = () =>
 
 /* ---------- the component ---------- */
 
-export default function CaseScene({ rgbColor = "#2f7dff", parts, text }: { rgbColor?: string; parts: CasePart[]; text: CaseSceneText }) {
+/** `controls`: extra controls shown beside the explore button (the hero's lighting colours). */
+export default function CaseScene({ rgbColor = "#2f7dff", parts, text, controls }: { rgbColor?: string; parts: CasePart[]; text: CaseSceneText; controls?: React.ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [inView, setInView] = useState(true);
@@ -944,6 +945,8 @@ export default function CaseScene({ rgbColor = "#2f7dff", parts, text }: { rgbCo
               <Rotate3d className="size-3" aria-hidden="true" /> {text.dragHint}
             </span>
           ) : null}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+          {controls}
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -953,6 +956,7 @@ export default function CaseScene({ rgbColor = "#2f7dff", parts, text }: { rgbCo
             {open ? <X className="size-3.5" aria-hidden="true" /> : <Layers className="size-3.5 text-brand" aria-hidden="true" />}
             {open ? text.close : text.explore}
           </button>
+          </div>
         </div>
 
         {/* phones: the parts as a row of chips instead of pinned cards */}

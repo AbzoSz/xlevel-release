@@ -4,7 +4,7 @@ import { useTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Boxes, ExternalLink, FileUp, Hammer, Languages, LayoutDashboard, LogOut, MessageSquareQuote, Package, Palette, ShoppingCart, Users } from "lucide-react";
+import { Boxes, ExternalLink, House, FileUp, Hammer, Languages, LayoutDashboard, LogOut, MessageSquareQuote, Package, Palette, ShoppingCart, Users } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -27,6 +27,7 @@ const NAV = [
   { href: "/admin/orders", key: "orders", Icon: ShoppingCart },
   { href: "/admin/builds", key: "builds", Icon: Hammer },
   { href: "/admin/quotes", key: "quotes", Icon: MessageSquareQuote },
+  { href: "/admin/home", key: "home", Icon: House },
   { href: "/admin/appearance", key: "appearance", Icon: Palette },
   { href: "/admin/team", key: "team", Icon: Users },
 ] as const;

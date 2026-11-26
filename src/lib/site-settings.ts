@@ -76,3 +76,47 @@ export async function getNameFormat(): Promise<NameFormat> {
     return DEFAULT_NAME_FORMAT;
   }
 }
+
+/* ---------- the home page's hand-picked products (/admin/home) ---------- */
+
+/** The home page lists an admin can fill: the three "Our products" tabs, hot deals and the PC components rail. */
+export const HOME_LISTS = ["featured", "best", "latest", "deals", "components"] as const;
+export type HomeList = (typeof HOME_LISTS)[number];
+/** How many products each list shows on the store (hot deals: one feature card and three beside it). */
+export const HOME_LIST_MAX: Record<HomeList, number> = { featured: 12, best: 12, latest: 12, deals: 4, components: 12 };
+
+/** Product ids in display order. A list that's missing is automatic (the store's built-in choice). */
+export type HomePicks = Partial<Record<HomeList, string[]>>;
+const PICKS_KEY = "home_picks";
+
+function readPicks(): HomePicks {
+  const raw = db.select({ value: S.value }).from(S).where(eq(S.key, PICKS_KEY)).get()?.value;
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const out: HomePicks = {};
+    for (const list of HOME_LISTS) {
+      const ids = parsed[list];
+      if (Array.isArray(ids)) out[list] = ids.filter((x): x is string => typeof x === "string");
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/** Sets one list's products (ids, in order), or null to make it automatic again. */
+export function setHomeList(list: HomeList, ids: string[] | null) {
+  const picks = readPicks();
+  if (ids == null) delete picks[list];
+  else picks[list] = [...new Set(ids)].slice(0, HOME_LIST_MAX[list]);
+  const value = JSON.stringify(picks);
+  db.insert(S).values({ key: PICKS_KEY, value }).onConflictDoUpdate({ target: S.key, set: { value, updatedAt: new Date() } }).run();
+}
+
+export async function getHomePicks(): Promise<HomePicks> {
+  "use cache";
+  cacheTag(SETTINGS_TAG);
+  cacheLife("max");
+  return readPicks();
+}

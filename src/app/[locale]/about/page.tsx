@@ -7,6 +7,7 @@ import { WhyXLevel } from "@/components/store/HomeSections";
 import { AboutSpotlight } from "@/components/store/AboutSpotlight";
 import { forClient, loadCatalog } from "@/lib/catalog-server";
 import { shopTabs } from "@/data/site";
+import { getHomePicks } from "@/lib/site-settings";
 import type { Product } from "@/data/types";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
@@ -32,10 +33,14 @@ const PILLARS = [
 ] as const;
 
 export default async function AboutPage() {
-  const list = await loadCatalog();
+  const [list, picks] = await Promise.all([loadCatalog(), getHomePicks()]);
   const bySlug = new Map(list.map((p) => [p.slug, p]));
-  // the spotlight walks through the first four featured products (summaries kept for the captions)
-  const spotlight = (shopTabs.find((t) => t.id === "featured")?.items ?? []).flatMap((s) => (bySlug.has(s) ? [bySlug.get(s)!] : [])).slice(0, 4);
+  const byId = new Map(list.map((p) => [p.id, p]));
+  // the spotlight walks through the first four featured products (the admin's picks if set; summaries kept for captions)
+  const featured = picks.featured
+    ? picks.featured.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []))
+    : (shopTabs.find((t) => t.id === "featured")?.items ?? []).flatMap((s) => (bySlug.has(s) ? [bySlug.get(s)!] : []));
+  const spotlight = featured.slice(0, 4);
   return <AboutPageView spotlight={spotlight.map((p) => ({ ...forClient([p])[0], summary: p.summary }))} />;
 }
 

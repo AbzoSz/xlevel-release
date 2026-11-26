@@ -20,7 +20,8 @@
     "builds": "Builds",
     "quotes": "Quote requests",
     "team": "Team",
-    "appearance": "Appearance"
+    "appearance": "Appearance",
+    "home": "Home page"
   },
   "common": {
     "search": "Search",
@@ -487,6 +488,62 @@
       "resetDone": "Product names are back to the store default.",
       "unsaved": "Unsaved changes",
       "failed": "The format couldn't be saved."
+    }
+  },
+  "home": {
+    "lead": "Choose the products on the store's home page: the three \"Our products\" tabs, Hot deals and PC components. A list you leave automatic keeps the store's own choice. Changes go live as soon as you save.",
+    "custom": "Hand-picked",
+    "automatic": "Automatic",
+    "chooseMyself": "Choose products myself",
+    "onStore": "{list} on the store",
+    "yourPicks": "Your products, in display order",
+    "showingNow": "Showing on the store now",
+    "count": "{count} of {max}",
+    "emptyPicks": "No products yet. Search below to add some.",
+    "emptyAuto": "Nothing matches the automatic rule right now, so this section is empty on the store.",
+    "addTitle": "Add a product",
+    "searchPlaceholder": "Name, brand or SKU",
+    "add": "Add",
+    "full": "This list is full ({max} products). Remove one to add another.",
+    "noResults": "No products match \"{query}\".",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "remove": "Remove {name}",
+    "noSalePrice": "No was-price: shown at its normal price",
+    "save": "Save",
+    "saving": "Saving…",
+    "discard": "Discard changes",
+    "unsaved": "Unsaved changes",
+    "saved": "{list} updated on the home page.",
+    "savedAuto": "{list} is automatic again.",
+    "failed": "Couldn't save. Nothing was changed.",
+    "tooMany": "A list can hold up to {max} products.",
+    "lists": {
+      "featured": {
+        "name": "Featured",
+        "lead": "The first tab of \"Our products\". Up to {max} products.",
+        "auto": "Automatic: the store's built-in featured list."
+      },
+      "best": {
+        "name": "Best sellers",
+        "lead": "The second tab of \"Our products\". Up to {max} products.",
+        "auto": "Automatic: the store's built-in best-seller list."
+      },
+      "latest": {
+        "name": "New arrivals",
+        "lead": "The third tab of \"Our products\". Up to {max} products.",
+        "auto": "Automatic: the store's built-in new-arrivals list."
+      },
+      "deals": {
+        "name": "Hot deals",
+        "lead": "The first product gets the large feature card, the next three sit beside it. Up to {max}. Products with a was-price show their saving.",
+        "auto": "Automatic: the four products with the biggest saving off their was-price."
+      },
+      "components": {
+        "name": "PC components",
+        "lead": "The PC components rail. Up to {max} products.",
+        "auto": "Automatic: the store's chosen components, then the newest PC components."
+      }
     }
   }
 }

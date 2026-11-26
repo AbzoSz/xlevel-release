@@ -32,7 +32,8 @@ export function ThemedBackdrop() {
       idle = window.requestIdleCallback ? window.requestIdleCallback(now, { timeout: 4000 }) : window.setTimeout(now, 1500);
     };
     const onIntro = (e: Event) => (e as CustomEvent).detail === "done" && warm();
-    if (html.dataset.intro === "play" || html.dataset.intro === "reduced") window.addEventListener("xlevel:intro", onIntro);
+    // wait for the logo intro only when the page actually plays one (the gate script sets data-intro on every page)
+    if ((html.dataset.intro === "play" || html.dataset.intro === "reduced") && document.querySelector(".xl-intro")) window.addEventListener("xlevel:intro", onIntro);
     else warm();
     return () => {
       watch.disconnect();

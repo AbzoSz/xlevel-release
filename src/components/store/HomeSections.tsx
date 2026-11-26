@@ -164,7 +164,7 @@ export function HotDeals({ deals }: { deals: Product[] }) {
                     {t("limited")}
                   </p>
                   <h3 className="mt-5 font-display text-[clamp(1.5rem,3.2vw,2.35rem)] leading-[1.12] font-extrabold text-ink uppercase">
-                    {t("headline", { percent: discountOf(lead), name: lead.name })}
+                    {discountOf(lead) > 0 ? t("headline", { percent: discountOf(lead), name: lead.name }) : lead.name}
                   </h3>
                   {lead.summary[locale] ? <p className="mt-4 max-w-[42ch] text-soft">{lead.summary[locale]}</p> : null}
                   <p className="mt-6 flex flex-wrap items-baseline gap-x-3">
@@ -182,12 +182,14 @@ export function HotDeals({ deals }: { deals: Product[] }) {
                   </div>
                 </div>
                 <div className="relative">
+                  {discountOf(lead) > 0 ? (
                   <span className="absolute -end-2 -top-4 z-10 grid size-20 rotate-12 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-center font-display leading-none text-[#0a0a0a] shadow-[0_12px_30px_-10px_var(--brand-glow)] sm:size-24">
                     <span>
                       <span className="block text-xl font-black sm:text-2xl">-{discountOf(lead)}%</span>
                       <span className="block text-[10px] font-bold tracking-[0.1em] uppercase">{t("offer")}</span>
                     </span>
                   </span>
+                  ) : null}
                   <div className="force-dark relative aspect-[4/3] overflow-hidden rounded-2xl border border-surface-3">
                     {lead.images[0] ? <ProductImage src={lead.images[0]} alt="" fill sizes="(max-width: 768px) 90vw, 30vw" className="absolute inset-0" /> : null}
                   </div>
@@ -206,7 +208,9 @@ export function HotDeals({ deals }: { deals: Product[] }) {
                     <Link href={productHref(p.slug)} className="card-surface glow-border group flex items-center gap-4 rounded-2xl p-3 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
                       <span className="force-dark relative size-24 shrink-0 overflow-hidden rounded-xl">
                         {p.images[0] ? <ProductImage src={p.images[0]} alt="" fill sizes="96px" className="absolute inset-0" /> : null}
-                        <span className="absolute start-1.5 top-1.5 rounded-full bg-[#ff4d5e] px-1.5 py-0.5 text-[10px] font-extrabold text-white">-{discountOf(p)}%</span>
+                        {discountOf(p) > 0 ? (
+                          <span className="absolute start-1.5 top-1.5 rounded-full bg-[#ff4d5e] px-1.5 py-0.5 text-[10px] font-extrabold text-white">-{discountOf(p)}%</span>
+                        ) : null}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[11px] font-bold tracking-[0.1em] text-soft uppercase">{c.brand(p)}</span>

@@ -12,7 +12,7 @@ import { CSV_COLUMNS, productInput, slugify, type ProductInput } from "@/lib/pro
 import { matchKey, skuFromKey } from "@/lib/match-key";
 import { categoryIds, row } from "@/lib/product-write";
 import { downloadImage, removeBackdropIfUnused, removeFileIfUnused, storeBackdrop, storeImage, toWebp } from "@/lib/images-server";
-import { BACKDROP_THEMES, backdropPath, cleanNameFormat, setBackdropPath, setNameFormat, SETTINGS_TAG } from "@/lib/site-settings";
+import { BACKDROP_THEMES, backdropPath, cleanNameFormat, HOME_LIST_MAX, HOME_LISTS, setBackdropPath, setHomeList, setNameFormat, SETTINGS_TAG } from "@/lib/site-settings";
 import { moveStock, recordMovement } from "@/lib/stock";
 import { planImport, publicPlan, runImport, type CsvRow, type ImportResult, type ImportText, type RowPlan, type StockMode } from "@/lib/csv-import";
 import { ADMIN_LOCALE_COOKIE, getAdmin, type AdminT } from "@/lib/admin-i18n";
@@ -243,6 +243,32 @@ export async function resetBackdrop(theme: string) {
 export async function saveNameFormat(format: unknown): Promise<{ ok: boolean }> {
   await requireAdmin();
   setNameFormat(cleanNameFormat(format));
+  updateTag(SETTINGS_TAG);
+  return { ok: true };
+}
+
+/* ---------- home page picks ---------- */
+
+const homeListSchema = z.enum(HOME_LISTS);
+
+/** One home page list: the chosen product ids in order, or null to go back to the store's automatic choice. */
+export async function saveHomeList(list: string, ids: string[] | null): Promise<{ ok: boolean; error?: string }> {
+  await requireAdmin();
+  const { t } = await getAdmin();
+  const which = homeListSchema.safeParse(list);
+  if (!which.success) return { ok: false, error: t("validation.default") };
+  if (ids != null) {
+    const parsed = z.array(z.string().min(1).max(200)).max(HOME_LIST_MAX[which.data]).safeParse(ids);
+    if (!parsed.success) return { ok: false, error: t("home.tooMany", { max: HOME_LIST_MAX[which.data] }) };
+    // only products that exist (inactive ones are kept: they reappear when switched back on)
+    const known = new Set(
+      parsed.data.length
+        ? db.select({ id: schema.products.id }).from(schema.products).where(inArray(schema.products.id, parsed.data)).all().map((r) => r.id)
+        : []
+    );
+    ids = parsed.data.filter((id) => known.has(id));
+  }
+  setHomeList(which.data, ids);
   updateTag(SETTINGS_TAG);
   return { ok: true };
 }

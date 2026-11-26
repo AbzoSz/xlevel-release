@@ -1226,6 +1226,15 @@
         "motherboard": "Motherboard",
         "psu": "Power Supply",
         "fans": "ARGB Fans"
+      },
+      "lighting": "Lighting colour",
+      "glow": {
+        "cobalt": "Cobalt",
+        "molten": "Molten",
+        "ember": "Ember",
+        "violet": "Violet",
+        "ice": "Ice",
+        "acid": "Acid green"
       }
     },
     "brands": "Trusted brands",

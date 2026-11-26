@@ -17,6 +17,7 @@ import { CompareTray } from "@/components/shop/CompareTray";
 import { ProductBackdropStyle } from "@/components/shop/ProductBackdropStyle";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { ThemeTransitionProvider } from "@/components/theme/ThemeTransition";
+import { ThemedBackdrop } from "@/components/background/ThemedBackdrop";
 import "../globals.css";
 
 /* Inter for body copy, Orbitron for display headlines and prices, Rajdhani for card titles and labels.
@@ -89,6 +90,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Providers>
               <AuthProvider>
               <ThemeTransitionProvider>
+                <ThemedBackdrop />
                 {/* separate Suspense boundaries hydrate as separate tasks, so the page's hydration never runs as one long one */}
                 <Suspense>
                   <SiteHeader data={headerData()} />

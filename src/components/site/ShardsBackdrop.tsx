@@ -34,8 +34,9 @@ export function ShardsBackdrop() {
       events.forEach((e) => window.addEventListener(e, once, { passive: true }));
       cleanups.push(() => events.forEach((e) => window.removeEventListener(e, once)));
     };
+    // wait for the logo intro only when the page actually plays one (the gate script sets data-intro on every page)
     const intro = document.documentElement.dataset.intro;
-    if (intro === "play" || intro === "reduced") {
+    if ((intro === "play" || intro === "reduced") && document.querySelector(".xl-intro")) {
       const onIntro = (e: Event) => (e as CustomEvent).detail === "done" && start();
       window.addEventListener("xlevel:intro", onIntro);
       return () => {

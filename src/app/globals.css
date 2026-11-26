@@ -284,12 +284,13 @@
 /* light-mode smoke (src/components/background/SmokeBackground.tsx). Declared on :root rather than :root.light: only
    the smoke reads them, once at mount, so a theme switch never has to resolve styles to recolour it */
 :root {
-  --smoke-base: #07142b;
-  --smoke-base-2: #0b1e3f;
-  --smoke-blue: #2f6fd0;
-  --smoke-blue-hi: #5b9be6;
-  --smoke-gold: #b8914a;
-  --smoke-gold-hi: #e0c27a;
+  /* the light theme's own ground (--ground, a whiter middle) under soft blue (left) and brand-orange (right) smoke */
+  --smoke-base: #f7f8fa;
+  --smoke-base-2: #ffffff;
+  --smoke-blue: #b7cbee;
+  --smoke-blue-hi: #6f9be8;
+  --smoke-gold: #f5c9a3;
+  --smoke-gold-hi: #f39348;
 }
 
 @layer base {
